@@ -1,0 +1,18 @@
+affinity: {}
+annotations: {}
+env: []
+image: java-home:1.0.0
+imagePullPolicy: IfNotPresent
+imagePullSecrets: []
+issuer: https://keycloak.demo.local:8443/realms/demorealm
+keycloakIP: ''
+name: java-home
+nodeSelector: {}
+replicas: 1
+resources:
+  limits:
+    memory: 512Mi
+  requests:
+    cpu: 50m
+    memory: 128Mi
+tolerations: []

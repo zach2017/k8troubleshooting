@@ -1,0 +1,87 @@
+{{- $a := .Values.name -}}
+{{- $server := eq $a "java-mtls-server" -}}
+{{- $tls := or $server (eq $a "java-mtls-client") -}}
+{{- $oidc := or (eq $a "java-web-client") (eq $a "java-admin") (eq $a "java-service-client") -}}
+{{- $port := ternary 8443 8080 $server -}}
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: {{ $a }}}
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $a }}
+  labels: {app: {{ $a }}}
+spec:
+  selector: {app: {{ $a }}}
+  ports:
+  - {name: {{ ternary "https" "http" $server }}, port: {{ $port }}, targetPort: {{ $port }}}
+  - {name: http-management, port: 9090, targetPort: 9090}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: {{ $a }}}
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels: {app: {{ $a }}}
+  template:
+    metadata:
+      labels: {app: {{ $a }}}
+      annotations: {{ .Values.annotations | toJson }}
+    spec:
+      serviceAccountName: {{ $a }}
+      imagePullSecrets: {{ .Values.imagePullSecrets | toJson }}
+      nodeSelector: {{ .Values.nodeSelector | toJson }}
+      tolerations: {{ .Values.tolerations | toJson }}
+      affinity: {{ .Values.affinity | toJson }}
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      {{- if .Values.keycloakIP }}
+      hostAliases:
+      - ip: {{ .Values.keycloakIP | quote }}
+        hostnames: [keycloak.demo.local]
+      {{- end }}
+      containers:
+      - name: app
+        image: {{ .Values.image | quote }}
+        imagePullPolicy: {{ .Values.imagePullPolicy }}
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities: {drop: [ALL]}
+        resources: {{ .Values.resources | toJson }}
+        ports:
+        - {containerPort: {{ $port }}}
+        - {containerPort: 9090}
+        startupProbe:
+          httpGet: {path: /actuator/health/liveness, port: 9090}
+          failureThreshold: 60
+          periodSeconds: 3
+        readinessProbe:
+          httpGet: {path: /actuator/health/readiness, port: 9090}
+        livenessProbe:
+          httpGet: {path: /actuator/health/liveness, port: 9090}
+        env:
+        - {name: ISSUER, value: {{ .Values.issuer | quote }}}
+        {{- if $oidc }}
+        - name: CLIENT_SECRET
+          valueFrom:
+            secretKeyRef: {name: {{ $a }}-oidc, key: secret}
+        {{- end }}
+        {{- if or $tls .Values.keycloakIP }}
+        - name: TLS_PASSWORD
+          valueFrom:
+            secretKeyRef: {name: {{ $a }}-tls, key: password}
+        - name: JAVA_TOOL_OPTIONS
+          value: "-Djavax.net.ssl.trustStore=/tls/trust.p12 -Djavax.net.ssl.trustStoreType=PKCS12"
+        {{- end }}
+        {{- with .Values.env }}{{ toYaml . | nindent 8 }}{{ end }}
+        {{- if or $tls .Values.keycloakIP }}
+        volumeMounts:
+        - {name: tls, mountPath: /tls, readOnly: true}
+      volumes:
+      - name: tls
+        secret: {secretName: {{ $a }}-tls}
+        {{- end }}

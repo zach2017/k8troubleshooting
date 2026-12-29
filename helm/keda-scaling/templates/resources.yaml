@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: market-worker}
+spec:
+  replicas: 0
+  selector:
+    matchLabels: {app: market-worker}
+  template:
+    metadata:
+      labels: {app: market-worker}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: worker
+        image: {{ .Values.image }}
+        resources:
+          requests: {cpu: 20m, memory: 32Mi}
+          limits: {memory: 96Mi}
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: {name: market-worker}
+spec:
+  scaleTargetRef: {name: market-worker}
+  minReplicaCount: {{ .Values.min }}
+  maxReplicaCount: {{ .Values.max }}
+  pollingInterval: 15
+  cooldownPeriod: 60
+  triggers:
+  - type: cron
+    metadata:
+      timezone: Etc/UTC
+      start: "0,10,20,30,40,50 * * * *"
+      end: "4,14,24,34,44,54 * * * *"
+      desiredReplicas: "2"

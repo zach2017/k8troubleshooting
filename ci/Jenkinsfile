@@ -1,0 +1,8 @@
+pipeline {
+ agent { label 'java25-docker' }
+ stages {
+  stage('Validate') { steps { sh 'python3 tests/validate.py' } }
+  stage('Build') { steps { sh 'bash ci/build.sh' } }
+  stage('Package') { steps { sh 'git archive --format=zip -o toolkit.zip HEAD'; archiveArtifacts artifacts: 'toolkit.zip' } }
+ }
+}

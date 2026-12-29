@@ -1,0 +1,3 @@
+image: nginxinc/nginx-unprivileged:1.28-alpine
+max: 5
+min: 0

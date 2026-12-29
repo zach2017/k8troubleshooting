@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "issuer": {
+      "type": "string"
+    },
+    "jwks": {
+      "type": "object"
+    },
+    "gatewayPrincipal": {
+      "type": "string"
+    }
+  }
+}

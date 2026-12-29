@@ -1,0 +1,9 @@
+trigger: [main]
+pool:
+  name: java25-docker
+steps:
+  - script: python3 tests/validate.py
+  - script: bash ci/build.sh
+  - script: git archive --format=zip -o toolkit.zip HEAD
+  - publish: toolkit.zip
+    artifact: toolkit

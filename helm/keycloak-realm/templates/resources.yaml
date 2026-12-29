@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: realm-code}
+data:
+  manage.py: |
+{{ .Files.Get "manage.py" | indent 4 }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: realm-{{ .Release.Revision }}
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 2
+  activeDeadlineSeconds: 260
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext: {runAsUser: 10001, runAsNonRoot: true}
+      containers:
+      - name: configure
+        image: {{ .Values.image }}
+        command: [python, /code/manage.py]
+        env:
+        - {name: KC_REALM, value: {{ .Values.realm | quote }}}
+        - {name: KC_URL, value: {{ .Values.url | quote }}}
+        volumeMounts:
+        - {name: config, mountPath: /secrets, readOnly: true}
+        - {name: code, mountPath: /code}
+      volumes:
+      - name: config
+        secret: {secretName: realm-login}
+      - name: code
+        configMap: {name: realm-code}

@@ -1,0 +1,9285 @@
+{
+  "check-kubectl": {
+    "group": "00-prerequisites",
+    "cmd": [
+      "kubectl",
+      "version",
+      "--client"
+    ],
+    "risk": "read",
+    "note": "Check kubectl.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-helm": {
+    "group": "00-prerequisites",
+    "cmd": [
+      "helm",
+      "version"
+    ],
+    "risk": "read",
+    "note": "Check helm.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-docker": {
+    "group": "00-prerequisites",
+    "cmd": [
+      "docker",
+      "version"
+    ],
+    "risk": "read",
+    "note": "Check docker.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-kind": {
+    "group": "00-prerequisites",
+    "cmd": [
+      "kind",
+      "version"
+    ],
+    "risk": "read",
+    "note": "Check kind.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-azure-cli": {
+    "group": "00-prerequisites",
+    "cmd": [
+      "az",
+      "version"
+    ],
+    "risk": "read",
+    "note": "Check azure cli.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-kubelogin": {
+    "group": "00-prerequisites",
+    "cmd": [
+      "kubelogin",
+      "--version"
+    ],
+    "risk": "read",
+    "note": "Check kubelogin.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-istioctl": {
+    "group": "00-prerequisites",
+    "cmd": [
+      "istioctl",
+      "version",
+      "--remote=false"
+    ],
+    "risk": "read",
+    "note": "Check istioctl.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-java": {
+    "group": "00-prerequisites",
+    "cmd": [
+      "java",
+      "-version"
+    ],
+    "risk": "read",
+    "note": "Check java.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-maven": {
+    "group": "00-prerequisites",
+    "cmd": [
+      "mvn",
+      "-v"
+    ],
+    "risk": "read",
+    "note": "Check maven.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-openssl": {
+    "group": "00-prerequisites",
+    "cmd": [
+      "openssl",
+      "version"
+    ],
+    "risk": "read",
+    "note": "Check openssl.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-jq": {
+    "group": "00-prerequisites",
+    "cmd": [
+      "jq",
+      "--version"
+    ],
+    "risk": "read",
+    "note": "Check jq.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-yq": {
+    "group": "00-prerequisites",
+    "cmd": [
+      "yq",
+      "--version"
+    ],
+    "risk": "read",
+    "note": "Check yq.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-curl": {
+    "group": "00-prerequisites",
+    "cmd": [
+      "curl",
+      "--version"
+    ],
+    "risk": "read",
+    "note": "Check curl.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-powershell": {
+    "group": "00-prerequisites",
+    "cmd": [
+      "pwsh",
+      "--version"
+    ],
+    "risk": "read",
+    "note": "Check powershell.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-git": {
+    "group": "00-prerequisites",
+    "cmd": [
+      "git",
+      "version"
+    ],
+    "risk": "read",
+    "note": "Check git.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-kubeconfig": {
+    "group": "00-prerequisites",
+    "cmd": [
+      "kubectl",
+      "config",
+      "current-context"
+    ],
+    "risk": "read",
+    "note": "Check kubeconfig.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-cluster-access": {
+    "group": "00-prerequisites",
+    "cmd": [
+      "k",
+      "get",
+      "--raw=/readyz"
+    ],
+    "risk": "read",
+    "note": "Check cluster access.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-required-permissions": {
+    "group": "00-prerequisites",
+    "cmd": [
+      "k",
+      "auth",
+      "can-i",
+      "--list"
+    ],
+    "risk": "read",
+    "note": "Check required permissions.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-registry-access": {
+    "group": "00-prerequisites",
+    "cmd": [
+      "docker",
+      "manifest",
+      "inspect",
+      "{image}:{tag}"
+    ],
+    "risk": "read",
+    "note": "Check registry access.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-prerequisites": {
+    "group": "00-prerequisites",
+    "cmd": [
+      "@tools"
+    ],
+    "risk": "read",
+    "note": "Find installed commands on PATH and report missing core tools.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-profile": {
+    "group": "01-configuration",
+    "cmd": [
+      "@profile"
+    ],
+    "risk": "read",
+    "note": "Show non-sensitive environment settings and resolved namespace.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cluster-status": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "get",
+      "--raw=/readyz?verbose"
+    ],
+    "risk": "read",
+    "note": "Get cluster status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cluster-info": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "cluster-info"
+    ],
+    "risk": "read",
+    "note": "Get cluster info.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cluster-version": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "version"
+    ],
+    "risk": "read",
+    "note": "Get cluster version.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cluster-capacity": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "get",
+      "nodes",
+      "-o",
+      "custom-columns=NODE:.metadata.name,CPU:.status.allocatable.cpu,MEMORY:.status.allocatable.memory,PODS:.status.allocatable.pods"
+    ],
+    "risk": "read",
+    "note": "Get cluster capacity.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cluster-usage": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "top",
+      "nodes"
+    ],
+    "risk": "read",
+    "note": "Get cluster usage.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cluster-events": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "get",
+      "events",
+      "-A",
+      "--sort-by=.metadata.creationTimestamp"
+    ],
+    "risk": "read",
+    "note": "Get cluster events.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cluster-warnings": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "get",
+      "events",
+      "-A",
+      "--field-selector",
+      "type=Warning"
+    ],
+    "risk": "read",
+    "note": "Get cluster warnings.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cluster-resources": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "get",
+      "all",
+      "-A"
+    ],
+    "risk": "read",
+    "note": "Get cluster resources.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cluster-api-resources": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "api-resources"
+    ],
+    "risk": "read",
+    "note": "Get cluster api resources.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cluster-api-versions": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "api-versions"
+    ],
+    "risk": "read",
+    "note": "Get cluster api versions.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cluster-crds": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "get",
+      "crd"
+    ],
+    "risk": "read",
+    "note": "Get cluster crds.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cluster-dns-status": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "get",
+      "pods",
+      "-n",
+      "kube-system",
+      "-l",
+      "k8s-app=kube-dns"
+    ],
+    "risk": "read",
+    "note": "Get cluster dns status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cluster-metrics": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "top",
+      "pods",
+      "-A"
+    ],
+    "risk": "read",
+    "note": "Get cluster metrics.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cluster-resource-quotas": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "get",
+      "resourcequota",
+      "-A"
+    ],
+    "risk": "read",
+    "note": "Get cluster resource quotas.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cluster-limit-ranges": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "get",
+      "limitrange",
+      "-A"
+    ],
+    "risk": "read",
+    "note": "Get cluster limit ranges.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-api-server": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "get",
+      "--raw=/livez"
+    ],
+    "risk": "read",
+    "note": "Check api server.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-control-plane-status": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "get",
+      "--raw=/readyz?verbose"
+    ],
+    "risk": "read",
+    "note": "Get control plane status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-metrics-server": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "get",
+      "apiservice",
+      "v1beta1.metrics.k8s.io"
+    ],
+    "risk": "read",
+    "note": "Check metrics server.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-cluster-permissions": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "auth",
+      "can-i",
+      "--list"
+    ],
+    "risk": "read",
+    "note": "Check cluster permissions.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-scheduler": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "get",
+      "pods",
+      "-n",
+      "kube-system",
+      "-l",
+      "component=kube-scheduler"
+    ],
+    "risk": "read",
+    "note": "List visible system pods. Empty results may indicate a managed control plane.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-controller-manager": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "get",
+      "pods",
+      "-n",
+      "kube-system",
+      "-l",
+      "component=kube-controller-manager"
+    ],
+    "risk": "read",
+    "note": "List visible system pods. Empty results may indicate a managed control plane.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-etcd-status": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "get",
+      "pods",
+      "-n",
+      "kube-system",
+      "-l",
+      "component=etcd"
+    ],
+    "risk": "read",
+    "note": "List visible system pods. Empty results may indicate a managed control plane.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-core-dns": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "get",
+      "pods",
+      "-n",
+      "kube-system",
+      "-l",
+      "k8s-app=kube-dns"
+    ],
+    "risk": "read",
+    "note": "List visible system pods. Empty results may indicate a managed control plane.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-current-context": {
+    "group": "03-contexts",
+    "cmd": [
+      "kubectl",
+      "config",
+      "current-context"
+    ],
+    "risk": "read",
+    "note": "Get current context.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "list-contexts": {
+    "group": "03-contexts",
+    "cmd": [
+      "kubectl",
+      "config",
+      "get-contexts"
+    ],
+    "risk": "read",
+    "note": "List contexts.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-context": {
+    "group": "03-contexts",
+    "cmd": [
+      "kubectl",
+      "config",
+      "get-contexts",
+      "{context}"
+    ],
+    "risk": "read",
+    "note": "Describe context.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "list-clusters": {
+    "group": "03-contexts",
+    "cmd": [
+      "kubectl",
+      "config",
+      "get-clusters"
+    ],
+    "risk": "read",
+    "note": "List clusters.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "switch-context": {
+    "group": "03-contexts",
+    "cmd": [
+      "kubectl",
+      "config",
+      "use-context",
+      "{context}"
+    ],
+    "risk": "change",
+    "note": "Switch context.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "list-namespaces": {
+    "group": "04-namespaces",
+    "cmd": [
+      "k",
+      "get",
+      "ns"
+    ],
+    "risk": "read",
+    "note": "List namespaces.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-namespace": {
+    "group": "04-namespaces",
+    "cmd": [
+      "k",
+      "describe",
+      "namespace",
+      "{namespace}"
+    ],
+    "risk": "read",
+    "note": "Describe namespace.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-namespace-status": {
+    "group": "04-namespaces",
+    "cmd": [
+      "k",
+      "get",
+      "ns",
+      "{namespace}"
+    ],
+    "risk": "read",
+    "note": "Get namespace status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-namespace-resources": {
+    "group": "04-namespaces",
+    "cmd": [
+      "k",
+      "get",
+      "all"
+    ],
+    "risk": "read",
+    "note": "Get namespace resources.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-namespace-events": {
+    "group": "04-namespaces",
+    "cmd": [
+      "k",
+      "get",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Get namespace events.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-namespace-errors": {
+    "group": "04-namespaces",
+    "cmd": [
+      "k",
+      "get",
+      "events",
+      "--field-selector",
+      "type=Warning"
+    ],
+    "risk": "read",
+    "note": "Get namespace errors.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-namespace-usage": {
+    "group": "04-namespaces",
+    "cmd": [
+      "k",
+      "top",
+      "pods"
+    ],
+    "risk": "read",
+    "note": "Get namespace usage.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-namespace-quota": {
+    "group": "04-namespaces",
+    "cmd": [
+      "k",
+      "get",
+      "resourcequota"
+    ],
+    "risk": "read",
+    "note": "Get namespace quota.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-istio-injection": {
+    "group": "04-namespaces",
+    "cmd": [
+      "k",
+      "get",
+      "namespace",
+      "{namespace}",
+      "--show-labels"
+    ],
+    "risk": "read",
+    "note": "Check istio injection.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-namespace": {
+    "group": "04-namespaces",
+    "cmd": [
+      "k",
+      "create",
+      "namespace",
+      "{namespace}"
+    ],
+    "risk": "change",
+    "note": "Create namespace.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "label-namespace": {
+    "group": "04-namespaces",
+    "cmd": [
+      "k",
+      "label",
+      "namespace",
+      "{namespace}",
+      "{label}",
+      "--overwrite"
+    ],
+    "risk": "change",
+    "note": "Label namespace.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "remove-namespace-label": {
+    "group": "04-namespaces",
+    "cmd": [
+      "k",
+      "label",
+      "namespace",
+      "{namespace}",
+      "{key}-"
+    ],
+    "risk": "change",
+    "note": "Remove namespace label.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "enable-istio-injection": {
+    "group": "04-namespaces",
+    "cmd": [
+      "k",
+      "label",
+      "namespace",
+      "{namespace}",
+      "istio-injection=enabled",
+      "--overwrite"
+    ],
+    "risk": "change",
+    "note": "Enable istio injection.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "disable-istio-injection": {
+    "group": "04-namespaces",
+    "cmd": [
+      "k",
+      "label",
+      "namespace",
+      "{namespace}",
+      "istio-injection=disabled",
+      "--overwrite"
+    ],
+    "risk": "change",
+    "note": "Disable istio injection.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "switch-namespace": {
+    "group": "04-namespaces",
+    "cmd": [
+      "k",
+      "config",
+      "set-context",
+      "{context}",
+      "--namespace",
+      "{namespace}"
+    ],
+    "risk": "change",
+    "note": "Switch namespace.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-namespace": {
+    "group": "04-namespaces",
+    "cmd": [
+      "k",
+      "delete",
+      "ns",
+      "{namespace}"
+    ],
+    "risk": "delete",
+    "note": "Delete namespace.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-nodes": {
+    "group": "05-nodes",
+    "cmd": [
+      "k",
+      "get",
+      "nodes",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get nodes.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-node-details": {
+    "group": "05-nodes",
+    "cmd": [
+      "k",
+      "get",
+      "node",
+      "{node}",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get node details.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-node": {
+    "group": "05-nodes",
+    "cmd": [
+      "k",
+      "describe",
+      "node",
+      "{node}"
+    ],
+    "risk": "read",
+    "note": "Describe node.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-node-status": {
+    "group": "05-nodes",
+    "cmd": [
+      "k",
+      "get",
+      "node",
+      "{node}"
+    ],
+    "risk": "read",
+    "note": "Get node status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-node-usage": {
+    "group": "05-nodes",
+    "cmd": [
+      "k",
+      "top",
+      "node",
+      "{node}"
+    ],
+    "risk": "read",
+    "note": "Get node usage.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-node-pods": {
+    "group": "05-nodes",
+    "cmd": [
+      "k",
+      "get",
+      "pods",
+      "-A",
+      "--field-selector",
+      "spec.nodeName={node}"
+    ],
+    "risk": "read",
+    "note": "Get node pods.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-node-events": {
+    "group": "05-nodes",
+    "cmd": [
+      "k",
+      "get",
+      "events",
+      "-A",
+      "--field-selector",
+      "involvedObject.name={node}"
+    ],
+    "risk": "read",
+    "note": "Get node events.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-node-labels": {
+    "group": "05-nodes",
+    "cmd": [
+      "k",
+      "get",
+      "node",
+      "{node}",
+      "--show-labels"
+    ],
+    "risk": "read",
+    "note": "Get node labels.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-node-taints": {
+    "group": "05-nodes",
+    "cmd": [
+      "k",
+      "get",
+      "node",
+      "{node}",
+      "-o",
+      "jsonpath={.spec.taints}"
+    ],
+    "risk": "read",
+    "note": "Get node taints.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-node-conditions": {
+    "group": "05-nodes",
+    "cmd": [
+      "k",
+      "get",
+      "node",
+      "{node}",
+      "-o",
+      "jsonpath={.status.conditions}"
+    ],
+    "risk": "read",
+    "note": "Get node conditions.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-node-capacity": {
+    "group": "05-nodes",
+    "cmd": [
+      "k",
+      "get",
+      "node",
+      "{node}",
+      "-o",
+      "jsonpath={.status.capacity}"
+    ],
+    "risk": "read",
+    "note": "Get node capacity.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "watch-nodes": {
+    "group": "05-nodes",
+    "cmd": [
+      "k",
+      "get",
+      "nodes",
+      "-w"
+    ],
+    "risk": "read",
+    "note": "Watch nodes.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "label-node": {
+    "group": "05-nodes",
+    "cmd": [
+      "k",
+      "label",
+      "node",
+      "{node}",
+      "{label}",
+      "--overwrite"
+    ],
+    "risk": "change",
+    "note": "Label node.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "remove-node-label": {
+    "group": "05-nodes",
+    "cmd": [
+      "k",
+      "label",
+      "node",
+      "{node}",
+      "{key}-"
+    ],
+    "risk": "change",
+    "note": "Remove node label.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "taint-node": {
+    "group": "05-nodes",
+    "cmd": [
+      "k",
+      "taint",
+      "nodes",
+      "{node}",
+      "{taint}"
+    ],
+    "risk": "change",
+    "note": "Taint node.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "remove-node-taint": {
+    "group": "05-nodes",
+    "cmd": [
+      "k",
+      "taint",
+      "nodes",
+      "{node}",
+      "{key}-"
+    ],
+    "risk": "change",
+    "note": "Remove node taint.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "cordon-node": {
+    "group": "05-nodes",
+    "cmd": [
+      "k",
+      "cordon",
+      "{node}"
+    ],
+    "risk": "change",
+    "note": "Cordon node.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "uncordon-node": {
+    "group": "05-nodes",
+    "cmd": [
+      "k",
+      "uncordon",
+      "{node}"
+    ],
+    "risk": "change",
+    "note": "Uncordon node.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "drain-node": {
+    "group": "05-nodes",
+    "cmd": [
+      "k",
+      "drain",
+      "{node}",
+      "--ignore-daemonsets",
+      "--timeout={timeout}s"
+    ],
+    "risk": "delete",
+    "note": "Evict workloads while respecting disruption budgets. Check spare capacity first.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-deployments": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "get",
+      "deployments",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get deployments.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-replicasets": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "get",
+      "replicasets",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get replicasets.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-statefulsets": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "get",
+      "statefulsets",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get statefulsets.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-daemonsets": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "get",
+      "daemonsets",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get daemonsets.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-jobs": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "get",
+      "jobs",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get jobs.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cronjobs": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "get",
+      "cronjobs",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get cronjobs.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-disruption-budgets": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "get",
+      "pdb",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get pod disruption budgets.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-deployment-status": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "rollout",
+      "status",
+      "deployment/{deployment}",
+      "--timeout={timeout}s"
+    ],
+    "risk": "read",
+    "note": "Get deployment status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-deployment": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "describe",
+      "deploy",
+      "{deployment}"
+    ],
+    "risk": "read",
+    "note": "Describe deployment.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-deployment-images": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "get",
+      "deploy",
+      "{deployment}",
+      "-o",
+      "jsonpath={.spec.template.spec.containers[*].image}"
+    ],
+    "risk": "read",
+    "note": "Get deployment images.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-deployment-replicas": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "get",
+      "deploy",
+      "{deployment}",
+      "-o",
+      "jsonpath={.status.readyReplicas}"
+    ],
+    "risk": "read",
+    "note": "Get deployment replicas.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-deployment-history": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "rollout",
+      "history",
+      "deploy/{deployment}"
+    ],
+    "risk": "read",
+    "note": "Get deployment history.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-deployment-events": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "get",
+      "events",
+      "--field-selector",
+      "involvedObject.name={deployment}"
+    ],
+    "risk": "read",
+    "note": "Get deployment events.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-deployment-errors": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "get",
+      "events",
+      "--field-selector",
+      "involvedObject.name={deployment},type=Warning"
+    ],
+    "risk": "read",
+    "note": "Get deployment errors.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-deployment-yaml": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "get",
+      "deploy",
+      "{deployment}",
+      "-o",
+      "yaml"
+    ],
+    "risk": "read",
+    "note": "Get deployment yaml.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "wait-for-deployment": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "wait",
+      "deployment/{deployment}",
+      "--for=condition=Available",
+      "--timeout={timeout}s"
+    ],
+    "risk": "read",
+    "note": "Wait for deployment.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "watch-deployment": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "get",
+      "deploy",
+      "{deployment}",
+      "-w"
+    ],
+    "risk": "read",
+    "note": "Watch deployment.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-failed-jobs": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "get",
+      "jobs",
+      "-o",
+      "json"
+    ],
+    "risk": "read",
+    "note": "Get failed jobs.",
+    "namespace": "",
+    "pattern": "\"failed\": [1-9]"
+  },
+  "create-deployment": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "create",
+      "deployment",
+      "{name}",
+      "--image={image}:{tag}",
+      "--replicas={replicas}",
+      "--port={port}"
+    ],
+    "risk": "change",
+    "note": "Create deployment.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "apply-deployment": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "apply",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Apply deployment.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "update-deployment-image": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "set",
+      "image",
+      "deployment/{deployment}",
+      "{container}={image}:{tag}"
+    ],
+    "risk": "change",
+    "note": "Update deployment image.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "restart-deployment": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "rollout",
+      "restart",
+      "deployment/{deployment}"
+    ],
+    "risk": "change",
+    "note": "Restart deployment.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "scale-deployment": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "scale",
+      "deployment/{deployment}",
+      "--replicas={replicas}"
+    ],
+    "risk": "change",
+    "note": "Scale deployment.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "pause-deployment": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "rollout",
+      "pause",
+      "deployment/{deployment}"
+    ],
+    "risk": "change",
+    "note": "Pause deployment.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "resume-deployment": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "rollout",
+      "resume",
+      "deployment/{deployment}"
+    ],
+    "risk": "change",
+    "note": "Resume deployment.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "rollback-deployment": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "rollout",
+      "undo",
+      "deployment/{deployment}"
+    ],
+    "risk": "change",
+    "note": "Rollback deployment.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-job": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "create",
+      "job",
+      "{name}",
+      "--image={image}:{tag}"
+    ],
+    "risk": "change",
+    "note": "Create job.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "run-cronjob": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "create",
+      "job",
+      "{name}",
+      "--from=cronjob/{cronjob}"
+    ],
+    "risk": "change",
+    "note": "Run cronjob.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "suspend-cronjob": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "patch",
+      "cronjob",
+      "{name}",
+      "--type=merge",
+      "-p",
+      "{\"spec\":{\"suspend\":true}}"
+    ],
+    "risk": "change",
+    "note": "Suspend cronjob.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "resume-cronjob": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "patch",
+      "cronjob",
+      "{name}",
+      "--type=merge",
+      "-p",
+      "{\"spec\":{\"suspend\":false}}"
+    ],
+    "risk": "change",
+    "note": "Resume cronjob.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-deployment": {
+    "group": "06-deployments",
+    "cmd": [
+      "k",
+      "delete",
+      "deployment",
+      "{deployment}"
+    ],
+    "risk": "delete",
+    "note": "Delete deployment.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pods": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pods",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get pods.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-status": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pod",
+      "{pod}"
+    ],
+    "risk": "read",
+    "note": "Get pod status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-details": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pod",
+      "{pod}",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get pod details.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-pod": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "describe",
+      "pod",
+      "{pod}"
+    ],
+    "risk": "read",
+    "note": "Describe pod.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-yaml": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pod",
+      "{pod}",
+      "-o",
+      "yaml"
+    ],
+    "risk": "read",
+    "note": "Get pod yaml.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-resource-usage": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "top",
+      "pod",
+      "{pod}",
+      "--containers"
+    ],
+    "risk": "read",
+    "note": "Get pod resource usage.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-events": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "events",
+      "--field-selector",
+      "involvedObject.name={pod}"
+    ],
+    "risk": "read",
+    "note": "Get pod events.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-errors": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "events",
+      "--field-selector",
+      "type=Warning,involvedObject.name={pod}"
+    ],
+    "risk": "read",
+    "note": "Get pod errors.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "wait-for-pod": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "wait",
+      "pod/{pod}",
+      "--for=condition=Ready",
+      "--timeout={timeout}s"
+    ],
+    "risk": "read",
+    "note": "Wait for pod.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "watch-pods": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pods",
+      "-w"
+    ],
+    "risk": "read",
+    "note": "Watch pods.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "port-forward-pod": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "port-forward",
+      "pod/{pod}",
+      "{port}:{target-port}"
+    ],
+    "risk": "read",
+    "note": "Port forward pod.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-containers": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pod",
+      "{pod}",
+      "-o",
+      "jsonpath={.spec.containers[*].name}"
+    ],
+    "risk": "read",
+    "note": "Get pod containers.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-images": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pod",
+      "{pod}",
+      "-o",
+      "jsonpath={.spec.containers[*].image}"
+    ],
+    "risk": "read",
+    "note": "Get pod images.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-ip": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pod",
+      "{pod}",
+      "-o",
+      "jsonpath={.status.podIP}"
+    ],
+    "risk": "read",
+    "note": "Get pod ip.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-node": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pod",
+      "{pod}",
+      "-o",
+      "jsonpath={.spec.nodeName}"
+    ],
+    "risk": "read",
+    "note": "Get pod node.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-ports": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pod",
+      "{pod}",
+      "-o",
+      "jsonpath={.spec.containers[*].ports}"
+    ],
+    "risk": "read",
+    "note": "Get pod ports.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-restarts": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pod",
+      "{pod}",
+      "-o",
+      "jsonpath={.status.containerStatuses[*].restartCount}"
+    ],
+    "risk": "read",
+    "note": "Get pod restarts.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-conditions": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pod",
+      "{pod}",
+      "-o",
+      "jsonpath={.status.conditions}"
+    ],
+    "risk": "read",
+    "note": "Get pod conditions.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-probes": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pod",
+      "{pod}",
+      "-o",
+      "jsonpath={.spec.containers[*].readinessProbe}"
+    ],
+    "risk": "read",
+    "note": "Get pod probes.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-security-context": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pod",
+      "{pod}",
+      "-o",
+      "jsonpath={.spec.securityContext}"
+    ],
+    "risk": "read",
+    "note": "Get pod security context.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-service-account": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pod",
+      "{pod}",
+      "-o",
+      "jsonpath={.spec.serviceAccountName}"
+    ],
+    "risk": "read",
+    "note": "Get pod service account.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-volume-mounts": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pod",
+      "{pod}",
+      "-o",
+      "jsonpath={.spec.containers[*].volumeMounts}"
+    ],
+    "risk": "read",
+    "note": "Get pod volume mounts.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-termination-reasons": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pod",
+      "{pod}",
+      "-o",
+      "jsonpath={.status.containerStatuses[*].lastState}"
+    ],
+    "risk": "read",
+    "note": "Get pod termination reasons.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-running-pods": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pods",
+      "--field-selector",
+      "status.phase=Running"
+    ],
+    "risk": "read",
+    "note": "Get running pods.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pending-pods": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pods",
+      "--field-selector",
+      "status.phase=Pending"
+    ],
+    "risk": "read",
+    "note": "Get pending pods.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-failed-pods": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pods",
+      "--field-selector",
+      "status.phase=Failed"
+    ],
+    "risk": "read",
+    "note": "Get failed pods.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-crashloop-pods": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pods",
+      "-o",
+      "json"
+    ],
+    "risk": "read",
+    "note": "Get crashloop pods.",
+    "namespace": "",
+    "pattern": "CrashLoopBackOff"
+  },
+  "get-image-pull-errors": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pods",
+      "-o",
+      "json"
+    ],
+    "risk": "read",
+    "note": "Get image pull errors.",
+    "namespace": "",
+    "pattern": "ImagePullBackOff|ErrImagePull"
+  },
+  "get-oom-killed-pods": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pods",
+      "-o",
+      "json"
+    ],
+    "risk": "read",
+    "note": "Get oom killed pods.",
+    "namespace": "",
+    "pattern": "OOMKilled"
+  },
+  "get-terminating-pods": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pods",
+      "-o",
+      "json"
+    ],
+    "risk": "read",
+    "note": "Get terminating pods.",
+    "namespace": "",
+    "pattern": "deletionTimestamp"
+  },
+  "get-unhealthy-pods": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pods",
+      "-o",
+      "json"
+    ],
+    "risk": "read",
+    "note": "Get unhealthy pods.",
+    "namespace": "",
+    "pattern": "CrashLoopBackOff|ImagePullBackOff|ErrImagePull|Pending|Failed|OOMKilled|CreateContainerConfigError"
+  },
+  "delete-pod": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "delete",
+      "pod",
+      "{pod}"
+    ],
+    "risk": "delete",
+    "note": "Delete pod.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-logs": {
+    "group": "08-logs",
+    "cmd": [
+      "k",
+      "logs",
+      "{pod}"
+    ],
+    "risk": "read",
+    "note": "Read container output. Use --since 30m to limit history. Logs may contain private data.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-container-logs": {
+    "group": "08-logs",
+    "cmd": [
+      "k",
+      "logs",
+      "{pod}",
+      "-c",
+      "{container}"
+    ],
+    "risk": "read",
+    "note": "Read container output. Use --since 30m to limit history. Logs may contain private data.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-previous-logs": {
+    "group": "08-logs",
+    "cmd": [
+      "k",
+      "logs",
+      "{pod}",
+      "--previous"
+    ],
+    "risk": "read",
+    "note": "Read container output. Use --since 30m to limit history. Logs may contain private data.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-deployment-logs": {
+    "group": "08-logs",
+    "cmd": [
+      "k",
+      "logs",
+      "deployment/{deployment}",
+      "--all-pods=true",
+      "--prefix"
+    ],
+    "risk": "read",
+    "note": "Read container output. Use --since 30m to limit history. Logs may contain private data.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-namespace-logs": {
+    "group": "08-logs",
+    "cmd": [
+      "k",
+      "logs",
+      "-l",
+      "{selector}",
+      "--prefix"
+    ],
+    "risk": "read",
+    "note": "Read container output. Use --since 30m to limit history. Logs may contain private data.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-init-container-logs": {
+    "group": "08-logs",
+    "cmd": [
+      "k",
+      "logs",
+      "{pod}",
+      "-c",
+      "{container}"
+    ],
+    "risk": "read",
+    "note": "Read container output. Use --since 30m to limit history. Logs may contain private data.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-istio-proxy-logs": {
+    "group": "08-logs",
+    "cmd": [
+      "k",
+      "logs",
+      "{pod}",
+      "-c",
+      "istio-proxy"
+    ],
+    "risk": "read",
+    "note": "Read container output. Use --since 30m to limit history. Logs may contain private data.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-java-logs": {
+    "group": "08-logs",
+    "cmd": [
+      "k",
+      "logs",
+      "deployment/{deployment}"
+    ],
+    "risk": "read",
+    "note": "Read container output. Use --since 30m to limit history. Logs may contain private data.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-ingress-logs": {
+    "group": "08-logs",
+    "cmd": [
+      "k",
+      "logs",
+      "deployment/istio-ingress"
+    ],
+    "risk": "read",
+    "note": "Read container output. Use --since 30m to limit history. Logs may contain private data.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "follow-logs": {
+    "group": "08-logs",
+    "cmd": [
+      "k",
+      "logs",
+      "{pod}",
+      "-f"
+    ],
+    "risk": "read",
+    "note": "Follow logs.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "search-logs": {
+    "group": "08-logs",
+    "cmd": [
+      "k",
+      "logs",
+      "{pod}"
+    ],
+    "risk": "read",
+    "note": "Search logs.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "export-logs": {
+    "group": "08-logs",
+    "cmd": [
+      "k",
+      "logs",
+      "{pod}"
+    ],
+    "risk": "read",
+    "note": "Export logs.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-application-errors": {
+    "group": "08-logs",
+    "cmd": [
+      "k",
+      "logs",
+      "{pod}"
+    ],
+    "risk": "read",
+    "note": "Get application errors.",
+    "namespace": "",
+    "pattern": "error|exception|fatal|failed"
+  },
+  "get-recent-errors": {
+    "group": "08-logs",
+    "cmd": [
+      "k",
+      "logs",
+      "{pod}"
+    ],
+    "risk": "read",
+    "note": "Get recent errors.",
+    "namespace": "",
+    "pattern": "error|exception|fatal|failed"
+  },
+  "get-warning-events": {
+    "group": "09-errors",
+    "cmd": [
+      "k",
+      "get",
+      "events",
+      "--field-selector",
+      "type=Warning"
+    ],
+    "risk": "read",
+    "note": "Get warning events.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-failed-events": {
+    "group": "09-errors",
+    "cmd": [
+      "k",
+      "get",
+      "events",
+      "--field-selector",
+      "reason=Failed"
+    ],
+    "risk": "read",
+    "note": "Get failed events.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "export-events": {
+    "group": "09-errors",
+    "cmd": [
+      "k",
+      "get",
+      "events",
+      "-o",
+      "json"
+    ],
+    "risk": "read",
+    "note": "Export events.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-restart-history": {
+    "group": "09-errors",
+    "cmd": [
+      "k",
+      "get",
+      "pods",
+      "-o",
+      "custom-columns=NAME:.metadata.name,RESTARTS:.status.containerStatuses[*].restartCount,REASON:.status.containerStatuses[*].lastState.terminated.reason"
+    ],
+    "risk": "read",
+    "note": "Get restart history.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-services": {
+    "group": "10-services",
+    "cmd": [
+      "k",
+      "get",
+      "services",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get services.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-endpoint-slices": {
+    "group": "10-services",
+    "cmd": [
+      "k",
+      "get",
+      "endpointslices",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get endpoint slices.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-service-status": {
+    "group": "10-services",
+    "cmd": [
+      "k",
+      "get",
+      "svc",
+      "{service}"
+    ],
+    "risk": "read",
+    "note": "Get service status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-service": {
+    "group": "10-services",
+    "cmd": [
+      "k",
+      "describe",
+      "service",
+      "{service}"
+    ],
+    "risk": "read",
+    "note": "Describe service.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-service-endpoints": {
+    "group": "10-services",
+    "cmd": [
+      "k",
+      "get",
+      "endpointslice",
+      "-l",
+      "kubernetes.io/service-name={service}",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get service endpoints.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-service-selectors": {
+    "group": "10-services",
+    "cmd": [
+      "k",
+      "get",
+      "svc",
+      "{service}",
+      "-o",
+      "jsonpath={.spec.selector}"
+    ],
+    "risk": "read",
+    "note": "Get service selectors.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-service-ports": {
+    "group": "10-services",
+    "cmd": [
+      "k",
+      "get",
+      "svc",
+      "{service}",
+      "-o",
+      "jsonpath={.spec.ports}"
+    ],
+    "risk": "read",
+    "note": "Get service ports.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-service-external-ip": {
+    "group": "10-services",
+    "cmd": [
+      "k",
+      "get",
+      "svc",
+      "{service}",
+      "-o",
+      "jsonpath={.status.loadBalancer.ingress}"
+    ],
+    "risk": "read",
+    "note": "Get service external ip.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "port-forward-service": {
+    "group": "10-services",
+    "cmd": [
+      "k",
+      "port-forward",
+      "svc/{service}",
+      "{port}:{target-port}"
+    ],
+    "risk": "read",
+    "note": "Port forward service.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-clusterip-service": {
+    "group": "10-services",
+    "cmd": [
+      "k",
+      "expose",
+      "deployment",
+      "{deployment}",
+      "--name={service}",
+      "--port={port}",
+      "--target-port={target-port}",
+      "--type=ClusterIP"
+    ],
+    "risk": "change",
+    "note": "Expose a deployment. LoadBalancer may create billable public infrastructure.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-nodeport-service": {
+    "group": "10-services",
+    "cmd": [
+      "k",
+      "expose",
+      "deployment",
+      "{deployment}",
+      "--name={service}",
+      "--port={port}",
+      "--target-port={target-port}",
+      "--type=NodePort"
+    ],
+    "risk": "change",
+    "note": "Expose a deployment. LoadBalancer may create billable public infrastructure.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-loadbalancer-service": {
+    "group": "10-services",
+    "cmd": [
+      "k",
+      "expose",
+      "deployment",
+      "{deployment}",
+      "--name={service}",
+      "--port={port}",
+      "--target-port={target-port}",
+      "--type=LoadBalancer"
+    ],
+    "risk": "change",
+    "note": "Expose a deployment. LoadBalancer may create billable public infrastructure.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-headless-service": {
+    "group": "10-services",
+    "cmd": [
+      "k",
+      "expose",
+      "deployment",
+      "{deployment}",
+      "--name={service}",
+      "--port={port}",
+      "--target-port={target-port}",
+      "--cluster-ip=None"
+    ],
+    "risk": "change",
+    "note": "Expose a deployment. LoadBalancer may create billable public infrastructure.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-service": {
+    "group": "10-services",
+    "cmd": [
+      "k",
+      "delete",
+      "svc",
+      "{service}"
+    ],
+    "risk": "delete",
+    "note": "Delete service.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-ingress": {
+    "group": "11-networking",
+    "cmd": [
+      "k",
+      "get",
+      "ingress",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get ingress.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-ingress-classes": {
+    "group": "11-networking",
+    "cmd": [
+      "k",
+      "get",
+      "ingressclasses",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get ingress classes.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-gateway-classes": {
+    "group": "11-networking",
+    "cmd": [
+      "k",
+      "get",
+      "gatewayclasses",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get gateway classes.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-gateways": {
+    "group": "11-networking",
+    "cmd": [
+      "k",
+      "get",
+      "gateways.gateway.networking.k8s.io",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get gateways.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-http-routes": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "get",
+      "httproutes"
+    ],
+    "risk": "read",
+    "note": "Get http routes.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-network-policies": {
+    "group": "11-networking",
+    "cmd": [
+      "k",
+      "get",
+      "networkpolicies",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get network policies.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-ingress": {
+    "group": "11-networking",
+    "cmd": [
+      "k",
+      "describe",
+      "ingress",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Describe ingress.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-dns-resolution": {
+    "group": "11-networking",
+    "cmd": [
+      "k",
+      "exec",
+      "{pod}",
+      "--",
+      "nslookup",
+      "{host}"
+    ],
+    "risk": "read",
+    "note": "Check dns resolution.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-service-connectivity": {
+    "group": "11-networking",
+    "cmd": [
+      "k",
+      "exec",
+      "{pod}",
+      "--",
+      "curl",
+      "-fsS",
+      "--max-time",
+      "10",
+      "http://{service}:{port}/"
+    ],
+    "risk": "read",
+    "note": "Check service connectivity.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-tcp-port": {
+    "group": "11-networking",
+    "cmd": [
+      "k",
+      "exec",
+      "{pod}",
+      "--",
+      "nc",
+      "-z",
+      "-w",
+      "5",
+      "{host}",
+      "{port}"
+    ],
+    "risk": "read",
+    "note": "Check tcp port.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-http-endpoint": {
+    "group": "11-networking",
+    "cmd": [
+      "curl",
+      "-fsS",
+      "--max-time",
+      "15",
+      "http://{host}:{port}/"
+    ],
+    "risk": "read",
+    "note": "Check http endpoint.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-https-endpoint": {
+    "group": "11-networking",
+    "cmd": [
+      "curl",
+      "-fsS",
+      "--max-time",
+      "15",
+      "https://{host}:{port}/"
+    ],
+    "risk": "read",
+    "note": "Check https endpoint.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "deploy-curl-test-pod": {
+    "group": "11-networking",
+    "cmd": [
+      "k",
+      "run",
+      "test-curl",
+      "--image=curlimages/curl:8.15.0",
+      "--restart=Never",
+      "--labels=toolkit=test",
+      "--command",
+      "--",
+      "sleep",
+      "3600"
+    ],
+    "risk": "change",
+    "note": "Deploy curl test pod.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "deploy-dns-test-pod": {
+    "group": "11-networking",
+    "cmd": [
+      "k",
+      "run",
+      "test-dns",
+      "--image=busybox:1.37.0",
+      "--restart=Never",
+      "--labels=toolkit=test",
+      "--command",
+      "--",
+      "sleep",
+      "3600"
+    ],
+    "risk": "change",
+    "note": "Deploy dns test pod.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "deploy-network-test-pod": {
+    "group": "11-networking",
+    "cmd": [
+      "k",
+      "run",
+      "test-network",
+      "--image=busybox:1.37.0",
+      "--restart=Never",
+      "--labels=toolkit=test",
+      "--command",
+      "--",
+      "sleep",
+      "3600"
+    ],
+    "risk": "change",
+    "note": "Deploy network test pod.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "deploy-mesh-test-pod": {
+    "group": "11-networking",
+    "cmd": [
+      "k",
+      "run",
+      "test-mesh",
+      "--image=curlimages/curl:8.15.0",
+      "--restart=Never",
+      "--labels=toolkit=test,sidecar.istio.io/inject=true",
+      "--command",
+      "--",
+      "sleep",
+      "3600"
+    ],
+    "risk": "change",
+    "note": "Deploy mesh test pod.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "deploy-nonmesh-test-pod": {
+    "group": "11-networking",
+    "cmd": [
+      "k",
+      "run",
+      "test-nonmesh",
+      "--image=curlimages/curl:8.15.0",
+      "--restart=Never",
+      "--labels=toolkit=test,sidecar.istio.io/inject=false",
+      "--command",
+      "--",
+      "sleep",
+      "3600"
+    ],
+    "risk": "change",
+    "note": "Deploy nonmesh test pod.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-test-pod": {
+    "group": "11-networking",
+    "cmd": [
+      "k",
+      "delete",
+      "pod",
+      "-l",
+      "toolkit=test"
+    ],
+    "risk": "delete",
+    "note": "Delete test pod.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-storage-classes": {
+    "group": "12-storage",
+    "cmd": [
+      "k",
+      "get",
+      "storageclasses",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get storage classes.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-persistent-volumes": {
+    "group": "12-storage",
+    "cmd": [
+      "k",
+      "get",
+      "pv",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get persistent volumes.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-persistent-volume-claims": {
+    "group": "12-storage",
+    "cmd": [
+      "k",
+      "get",
+      "pvc",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get persistent volume claims.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-volume-snapshots": {
+    "group": "12-storage",
+    "cmd": [
+      "k",
+      "get",
+      "volumesnapshots",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get volume snapshots.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-persistent-volume": {
+    "group": "12-storage",
+    "cmd": [
+      "k",
+      "describe",
+      "pv",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Describe persistent volume.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-persistent-volume-claim": {
+    "group": "12-storage",
+    "cmd": [
+      "k",
+      "describe",
+      "pvc",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Describe persistent volume claim.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-unbound-volumes": {
+    "group": "12-storage",
+    "cmd": [
+      "k",
+      "get",
+      "pv",
+      "-o",
+      "json"
+    ],
+    "risk": "read",
+    "note": "Get unbound volumes.",
+    "namespace": "",
+    "pattern": "\"phase\": \"(Available|Released|Failed|Pending)\""
+  },
+  "get-configmaps": {
+    "group": "13-configmaps",
+    "cmd": [
+      "k",
+      "get",
+      "configmaps",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get configmaps.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-configmap": {
+    "group": "13-configmaps",
+    "cmd": [
+      "k",
+      "describe",
+      "cm",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Describe configmap.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "export-configmap": {
+    "group": "13-configmaps",
+    "cmd": [
+      "k",
+      "get",
+      "cm",
+      "{name}",
+      "-o",
+      "yaml"
+    ],
+    "risk": "read",
+    "note": "Export configmap.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-configmap-from-file": {
+    "group": "13-configmaps",
+    "cmd": [
+      "k",
+      "create",
+      "cm",
+      "{name}",
+      "--from-file={file}"
+    ],
+    "risk": "change",
+    "note": "Create configmap from file.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-secrets": {
+    "group": "14-secrets",
+    "cmd": [
+      "k",
+      "get",
+      "secrets",
+      "-o",
+      "custom-columns=NAME:.metadata.name,TYPE:.type"
+    ],
+    "risk": "read",
+    "note": "Show secret names and types only. JSON wraps the redacted table.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-secret-metadata": {
+    "group": "14-secrets",
+    "cmd": [
+      "k",
+      "describe",
+      "secret",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Get secret metadata.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-secret-keys": {
+    "group": "14-secrets",
+    "cmd": [
+      "k",
+      "describe",
+      "secret",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Get secret keys.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-secret-exists": {
+    "group": "14-secrets",
+    "cmd": [
+      "k",
+      "describe",
+      "secret",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Check secret exists.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-secret-from-file": {
+    "group": "14-secrets",
+    "cmd": [
+      "k",
+      "create",
+      "secret",
+      "generic",
+      "{name}",
+      "--from-file={file}"
+    ],
+    "risk": "change",
+    "note": "Create secret from file.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-secret-from-env": {
+    "group": "14-secrets",
+    "cmd": [
+      "k",
+      "create",
+      "secret",
+      "generic",
+      "{name}",
+      "--from-env-file={file}"
+    ],
+    "risk": "change",
+    "note": "Create secret from env.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-tls-secret": {
+    "group": "14-secrets",
+    "cmd": [
+      "k",
+      "create",
+      "secret",
+      "tls",
+      "{name}",
+      "--cert={cert}",
+      "--key={file}"
+    ],
+    "risk": "change",
+    "note": "Create tls secret.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-service-accounts": {
+    "group": "15-rbac",
+    "cmd": [
+      "k",
+      "get",
+      "sa",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get service accounts.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-roles": {
+    "group": "15-rbac",
+    "cmd": [
+      "k",
+      "get",
+      "roles",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get roles.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cluster-roles": {
+    "group": "15-rbac",
+    "cmd": [
+      "k",
+      "get",
+      "clusterroles",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get cluster roles.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-role-bindings": {
+    "group": "15-rbac",
+    "cmd": [
+      "k",
+      "get",
+      "rolebindings",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get role bindings.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cluster-role-bindings": {
+    "group": "15-rbac",
+    "cmd": [
+      "k",
+      "get",
+      "clusterrolebindings",
+      "-o",
+      "wide"
+    ],
+    "risk": "read",
+    "note": "Get cluster role bindings.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-user-permission": {
+    "group": "15-rbac",
+    "cmd": [
+      "k",
+      "auth",
+      "can-i",
+      "{verb}",
+      "{resource}"
+    ],
+    "risk": "read",
+    "note": "Check user permission.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-service-account-permission": {
+    "group": "15-rbac",
+    "cmd": [
+      "k",
+      "auth",
+      "can-i",
+      "{verb}",
+      "{resource}",
+      "--as=system:serviceaccount:{namespace}:{name}"
+    ],
+    "risk": "read",
+    "note": "Check service account permission.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-current-user": {
+    "group": "15-rbac",
+    "cmd": [
+      "k",
+      "auth",
+      "whoami"
+    ],
+    "risk": "read",
+    "note": "Check current user.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-effective-permissions": {
+    "group": "15-rbac",
+    "cmd": [
+      "k",
+      "auth",
+      "can-i",
+      "--list"
+    ],
+    "risk": "read",
+    "note": "Get effective permissions.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-service-account": {
+    "group": "15-rbac",
+    "cmd": [
+      "k",
+      "create",
+      "sa",
+      "{name}"
+    ],
+    "risk": "change",
+    "note": "Create service account.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-network-policy": {
+    "group": "11-networking",
+    "cmd": [
+      "k",
+      "create",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Create from a reviewed network-policy manifest. The file controls the resource type and scope.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-network-policy": {
+    "group": "11-networking",
+    "cmd": [
+      "k",
+      "delete",
+      "networkpolicy",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete network policy.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-persistent-volume-claim": {
+    "group": "12-storage",
+    "cmd": [
+      "k",
+      "create",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Create from a reviewed persistent-volume-claim manifest. The file controls the resource type and scope.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-persistent-volume-claim": {
+    "group": "12-storage",
+    "cmd": [
+      "k",
+      "delete",
+      "pvc",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete persistent volume claim.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-volume-snapshot": {
+    "group": "12-storage",
+    "cmd": [
+      "k",
+      "create",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Create from a reviewed volume-snapshot manifest. The file controls the resource type and scope.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-volume-snapshot": {
+    "group": "12-storage",
+    "cmd": [
+      "k",
+      "delete",
+      "volumesnapshot",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete volume snapshot.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-configmap": {
+    "group": "13-configmaps",
+    "cmd": [
+      "k",
+      "create",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Create from a reviewed configmap manifest. The file controls the resource type and scope.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-configmap": {
+    "group": "13-configmaps",
+    "cmd": [
+      "k",
+      "delete",
+      "cm",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete configmap.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-secret": {
+    "group": "14-secrets",
+    "cmd": [
+      "k",
+      "delete",
+      "secret",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete secret.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-role": {
+    "group": "15-rbac",
+    "cmd": [
+      "k",
+      "create",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Create from a reviewed role manifest. The file controls the resource type and scope.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-role": {
+    "group": "15-rbac",
+    "cmd": [
+      "k",
+      "delete",
+      "role",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete role.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-role-binding": {
+    "group": "15-rbac",
+    "cmd": [
+      "k",
+      "create",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Create from a reviewed role-binding manifest. The file controls the resource type and scope.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-role-binding": {
+    "group": "15-rbac",
+    "cmd": [
+      "k",
+      "delete",
+      "rolebinding",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete role binding.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-cluster-role": {
+    "group": "15-rbac",
+    "cmd": [
+      "k",
+      "create",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Create from a reviewed cluster-role manifest. The file controls the resource type and scope.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-cluster-role": {
+    "group": "15-rbac",
+    "cmd": [
+      "k",
+      "delete",
+      "clusterrole",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete cluster role.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-cluster-role-binding": {
+    "group": "15-rbac",
+    "cmd": [
+      "k",
+      "create",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Create from a reviewed cluster-role-binding manifest. The file controls the resource type and scope.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-cluster-role-binding": {
+    "group": "15-rbac",
+    "cmd": [
+      "k",
+      "delete",
+      "clusterrolebinding",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete cluster role binding.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-helm-version": {
+    "group": "16-helm",
+    "cmd": [
+      "helm",
+      "version"
+    ],
+    "risk": "read",
+    "note": "Get helm version.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "list-helm-repositories": {
+    "group": "16-helm",
+    "cmd": [
+      "helm",
+      "repo",
+      "list"
+    ],
+    "risk": "read",
+    "note": "List helm repositories.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "search-helm-chart": {
+    "group": "16-helm",
+    "cmd": [
+      "helm",
+      "search",
+      "repo",
+      "{chart}"
+    ],
+    "risk": "read",
+    "note": "Search helm chart.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-helm-chart-versions": {
+    "group": "16-helm",
+    "cmd": [
+      "helm",
+      "search",
+      "repo",
+      "{chart}",
+      "--versions"
+    ],
+    "risk": "read",
+    "note": "Get helm chart versions.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-helm-default-values": {
+    "group": "16-helm",
+    "cmd": [
+      "helm",
+      "show",
+      "values",
+      "{chart}"
+    ],
+    "risk": "read",
+    "note": "Get helm default values.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "list-helm-releases": {
+    "group": "16-helm",
+    "cmd": [
+      "h",
+      "list"
+    ],
+    "risk": "read",
+    "note": "List helm releases.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-helm-release-status": {
+    "group": "16-helm",
+    "cmd": [
+      "h",
+      "status",
+      "{release}"
+    ],
+    "risk": "read",
+    "note": "Get helm release status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-helm-release-history": {
+    "group": "16-helm",
+    "cmd": [
+      "h",
+      "history",
+      "{release}"
+    ],
+    "risk": "read",
+    "note": "Get helm release history.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "lint-helm-chart": {
+    "group": "16-helm",
+    "cmd": [
+      "helm",
+      "lint",
+      "{chart}"
+    ],
+    "risk": "read",
+    "note": "Lint helm chart.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "template-helm-chart": {
+    "group": "16-helm",
+    "cmd": [
+      "helm",
+      "template",
+      "{release}",
+      "{chart}",
+      "-f",
+      "{values}"
+    ],
+    "risk": "read",
+    "note": "Template helm chart.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "add-helm-repository": {
+    "group": "16-helm",
+    "cmd": [
+      "helm",
+      "repo",
+      "add",
+      "{name}",
+      "{url}"
+    ],
+    "risk": "change",
+    "note": "Add helm repository.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "update-helm-repositories": {
+    "group": "16-helm",
+    "cmd": [
+      "helm",
+      "repo",
+      "update"
+    ],
+    "risk": "change",
+    "note": "Update helm repositories.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "remove-helm-repository": {
+    "group": "16-helm",
+    "cmd": [
+      "helm",
+      "repo",
+      "remove",
+      "{name}"
+    ],
+    "risk": "change",
+    "note": "Remove helm repository.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "download-helm-chart": {
+    "group": "16-helm",
+    "cmd": [
+      "helm",
+      "pull",
+      "{chart}",
+      "--version",
+      "{chart-version}"
+    ],
+    "risk": "change",
+    "note": "Download helm chart.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "install-helm-chart": {
+    "group": "16-helm",
+    "cmd": [
+      "h",
+      "install",
+      "{release}",
+      "{chart}",
+      "--version",
+      "{chart-version}",
+      "-f",
+      "{values}",
+      "--wait"
+    ],
+    "risk": "change",
+    "note": "Install helm chart.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "upgrade-helm-chart": {
+    "group": "16-helm",
+    "cmd": [
+      "h",
+      "upgrade",
+      "{release}",
+      "{chart}",
+      "--version",
+      "{chart-version}",
+      "-f",
+      "{values}",
+      "--wait"
+    ],
+    "risk": "change",
+    "note": "Upgrade helm chart.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "test-helm-release": {
+    "group": "16-helm",
+    "cmd": [
+      "h",
+      "test",
+      "{release}"
+    ],
+    "risk": "change",
+    "note": "Test helm release.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "package-helm-chart": {
+    "group": "16-helm",
+    "cmd": [
+      "helm",
+      "package",
+      "{chart}"
+    ],
+    "risk": "change",
+    "note": "Package helm chart.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "rollback-helm-release": {
+    "group": "16-helm",
+    "cmd": [
+      "h",
+      "rollback",
+      "{release}",
+      "{revision}"
+    ],
+    "risk": "delete",
+    "note": "Rollback helm release.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "uninstall-helm-release": {
+    "group": "16-helm",
+    "cmd": [
+      "h",
+      "uninstall",
+      "{release}"
+    ],
+    "risk": "delete",
+    "note": "Uninstall helm release.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-docker-status": {
+    "group": "17-docker",
+    "cmd": [
+      "docker",
+      "info"
+    ],
+    "risk": "read",
+    "note": "Get docker status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-docker-version": {
+    "group": "17-docker",
+    "cmd": [
+      "docker",
+      "version"
+    ],
+    "risk": "read",
+    "note": "Get docker version.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-docker-images": {
+    "group": "17-docker",
+    "cmd": [
+      "docker",
+      "images"
+    ],
+    "risk": "read",
+    "note": "Get docker images.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-docker-containers": {
+    "group": "17-docker",
+    "cmd": [
+      "docker",
+      "ps",
+      "-a"
+    ],
+    "risk": "read",
+    "note": "Get docker containers.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-docker-networks": {
+    "group": "17-docker",
+    "cmd": [
+      "docker",
+      "network",
+      "ls"
+    ],
+    "risk": "read",
+    "note": "Get docker networks.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-docker-disk-usage": {
+    "group": "17-docker",
+    "cmd": [
+      "docker",
+      "system",
+      "df"
+    ],
+    "risk": "read",
+    "note": "Get docker disk usage.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "inspect-docker-image": {
+    "group": "17-docker",
+    "cmd": [
+      "docker",
+      "image",
+      "inspect",
+      "{image}:{tag}"
+    ],
+    "risk": "read",
+    "note": "Inspect docker image.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-image-digest": {
+    "group": "17-docker",
+    "cmd": [
+      "docker",
+      "image",
+      "inspect",
+      "--format={{.RepoDigests}}",
+      "{image}:{tag}"
+    ],
+    "risk": "read",
+    "note": "Get image digest.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "build-docker-image": {
+    "group": "17-docker",
+    "cmd": [
+      "docker",
+      "build",
+      "-t",
+      "{image}:{tag}",
+      "-f",
+      "{file}",
+      "{directory}"
+    ],
+    "risk": "change",
+    "note": "Build docker image.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "build-multiarch-image": {
+    "group": "17-docker",
+    "cmd": [
+      "docker",
+      "buildx",
+      "build",
+      "--platform",
+      "linux/amd64,linux/arm64",
+      "-t",
+      "{image}:{tag}",
+      "--push",
+      "{directory}"
+    ],
+    "risk": "change",
+    "note": "Build multiarch image.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "tag-docker-image": {
+    "group": "17-docker",
+    "cmd": [
+      "docker",
+      "tag",
+      "{image}:{tag}",
+      "{registry}/{image}:{tag}"
+    ],
+    "risk": "change",
+    "note": "Tag docker image.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "push-docker-image": {
+    "group": "17-docker",
+    "cmd": [
+      "docker",
+      "push",
+      "{image}:{tag}"
+    ],
+    "risk": "change",
+    "note": "Push docker image.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "pull-docker-image": {
+    "group": "17-docker",
+    "cmd": [
+      "docker",
+      "pull",
+      "{image}:{tag}"
+    ],
+    "risk": "change",
+    "note": "Pull docker image.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "save-docker-image": {
+    "group": "17-docker",
+    "cmd": [
+      "docker",
+      "save",
+      "-o",
+      "{file}",
+      "{image}:{tag}"
+    ],
+    "risk": "change",
+    "note": "Save docker image.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "load-docker-image": {
+    "group": "17-docker",
+    "cmd": [
+      "docker",
+      "load",
+      "-i",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Load docker image.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "list-kind-clusters": {
+    "group": "18-kind",
+    "cmd": [
+      "kind",
+      "get",
+      "clusters"
+    ],
+    "risk": "read",
+    "note": "List kind clusters.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-kind-nodes": {
+    "group": "18-kind",
+    "cmd": [
+      "kind",
+      "get",
+      "nodes",
+      "--name",
+      "{cluster}"
+    ],
+    "risk": "read",
+    "note": "Get kind nodes.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-kind-cluster-status": {
+    "group": "18-kind",
+    "cmd": [
+      "kubectl",
+      "--context",
+      "kind-{cluster}",
+      "get",
+      "nodes"
+    ],
+    "risk": "read",
+    "note": "Get kind cluster status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-kind-network": {
+    "group": "18-kind",
+    "cmd": [
+      "docker",
+      "network",
+      "inspect",
+      "kind"
+    ],
+    "risk": "read",
+    "note": "Check kind network.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-kind-port-mappings": {
+    "group": "18-kind",
+    "cmd": [
+      "docker",
+      "port",
+      "{cluster}-control-plane"
+    ],
+    "risk": "read",
+    "note": "Check kind port mappings.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-kind-registry": {
+    "group": "18-kind",
+    "cmd": [
+      "docker",
+      "port",
+      "kind-registry"
+    ],
+    "risk": "read",
+    "note": "Check kind registry.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "load-image-into-kind": {
+    "group": "18-kind",
+    "cmd": [
+      "kind",
+      "load",
+      "docker-image",
+      "{image}:{tag}",
+      "--name",
+      "{cluster}"
+    ],
+    "risk": "change",
+    "note": "Load image into kind.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "load-image-archive-into-kind": {
+    "group": "18-kind",
+    "cmd": [
+      "kind",
+      "load",
+      "image-archive",
+      "{file}",
+      "--name",
+      "{cluster}"
+    ],
+    "risk": "change",
+    "note": "Load image archive into kind.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-local-registry": {
+    "group": "18-kind",
+    "cmd": [
+      "docker",
+      "run",
+      "-d",
+      "--restart=always",
+      "-p",
+      "127.0.0.1:5001:5000",
+      "--name",
+      "kind-registry",
+      "registry:2.8.3"
+    ],
+    "risk": "change",
+    "note": "Create local registry.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "connect-kind-registry": {
+    "group": "18-kind",
+    "cmd": [
+      "docker",
+      "network",
+      "connect",
+      "kind",
+      "kind-registry"
+    ],
+    "risk": "change",
+    "note": "Connect kind registry.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-azure-login": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "account",
+      "show"
+    ],
+    "risk": "read",
+    "note": "Check azure login.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-azure-account": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "account",
+      "show"
+    ],
+    "risk": "read",
+    "note": "Get azure account.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "list-azure-subscriptions": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "account",
+      "list"
+    ],
+    "risk": "read",
+    "note": "List azure subscriptions.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "list-azure-resource-groups": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "group",
+      "list"
+    ],
+    "risk": "read",
+    "note": "List azure resource groups.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "list-aks-clusters": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "list"
+    ],
+    "risk": "read",
+    "note": "List aks clusters.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-aks-node-pools": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "nodepool",
+      "list",
+      "-g",
+      "{resource-group}",
+      "--cluster-name",
+      "{cluster}"
+    ],
+    "risk": "read",
+    "note": "Get aks node pools.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-aks-node-pool-status": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "nodepool",
+      "show",
+      "-g",
+      "{resource-group}",
+      "--cluster-name",
+      "{cluster}",
+      "-n",
+      "{node-pool}"
+    ],
+    "risk": "read",
+    "note": "Get aks node pool status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-aks-upgrade-versions": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "get-upgrades",
+      "-g",
+      "{resource-group}",
+      "-n",
+      "{cluster}"
+    ],
+    "risk": "read",
+    "note": "Get aks upgrade versions.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-aks-loadbalancers": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "network",
+      "lb",
+      "list",
+      "-g",
+      "{resource-group}"
+    ],
+    "risk": "read",
+    "note": "Get aks loadbalancers.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-aks-public-ips": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "network",
+      "public-ip",
+      "list",
+      "-g",
+      "{resource-group}"
+    ],
+    "risk": "read",
+    "note": "Get aks public ips.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-aks-activity-logs": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "monitor",
+      "activity-log",
+      "list",
+      "-g",
+      "{resource-group}"
+    ],
+    "risk": "read",
+    "note": "Get aks activity logs.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "list-acr-registries": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "acr",
+      "list"
+    ],
+    "risk": "read",
+    "note": "List acr registries.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-acr-info": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "acr",
+      "show",
+      "-n",
+      "{registry}"
+    ],
+    "risk": "read",
+    "note": "Get acr info.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-acr-access": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "acr",
+      "check-health",
+      "-n",
+      "{registry}"
+    ],
+    "risk": "read",
+    "note": "Check acr access.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "list-acr-repositories": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "acr",
+      "repository",
+      "list",
+      "-n",
+      "{registry}"
+    ],
+    "risk": "read",
+    "note": "List acr repositories.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "list-acr-tags": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "acr",
+      "repository",
+      "show-tags",
+      "-n",
+      "{registry}",
+      "--repository",
+      "{image}"
+    ],
+    "risk": "read",
+    "note": "List acr tags.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-azure-keyvault-info": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "keyvault",
+      "show",
+      "-n",
+      "{key-vault}"
+    ],
+    "risk": "read",
+    "note": "Get azure keyvault info.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-aks-cluster-info": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "show",
+      "-g",
+      "{resource-group}",
+      "-n",
+      "{cluster}",
+      "--query",
+      "@"
+    ],
+    "risk": "read",
+    "note": "Get aks cluster info.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-aks-cluster-status": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "show",
+      "-g",
+      "{resource-group}",
+      "-n",
+      "{cluster}",
+      "--query",
+      "provisioningState"
+    ],
+    "risk": "read",
+    "note": "Get aks cluster status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-aks-cluster-version": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "show",
+      "-g",
+      "{resource-group}",
+      "-n",
+      "{cluster}",
+      "--query",
+      "kubernetesVersion"
+    ],
+    "risk": "read",
+    "note": "Get aks cluster version.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-aks-node-pool-capacity": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "show",
+      "-g",
+      "{resource-group}",
+      "-n",
+      "{cluster}",
+      "--query",
+      "agentPoolProfiles"
+    ],
+    "risk": "read",
+    "note": "Get aks node pool capacity.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-aks-network-profile": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "show",
+      "-g",
+      "{resource-group}",
+      "-n",
+      "{cluster}",
+      "--query",
+      "networkProfile"
+    ],
+    "risk": "read",
+    "note": "Get aks network profile.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-aks-managed-identity": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "show",
+      "-g",
+      "{resource-group}",
+      "-n",
+      "{cluster}",
+      "--query",
+      "identity"
+    ],
+    "risk": "read",
+    "note": "Get aks managed identity.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-aks-oidc-issuer": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "show",
+      "-g",
+      "{resource-group}",
+      "-n",
+      "{cluster}",
+      "--query",
+      "oidcIssuerProfile"
+    ],
+    "risk": "read",
+    "note": "Get aks oidc issuer.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-aks-addons": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "show",
+      "-g",
+      "{resource-group}",
+      "-n",
+      "{cluster}",
+      "--query",
+      "addonProfiles"
+    ],
+    "risk": "read",
+    "note": "Get aks addons.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-aks-monitoring-status": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "show",
+      "-g",
+      "{resource-group}",
+      "-n",
+      "{cluster}",
+      "--query",
+      "azureMonitorProfile"
+    ],
+    "risk": "read",
+    "note": "Get aks monitoring status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-aks-istio-status": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "show",
+      "-g",
+      "{resource-group}",
+      "-n",
+      "{cluster}",
+      "--query",
+      "serviceMeshProfile"
+    ],
+    "risk": "read",
+    "note": "Get aks istio status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-aks-keda-status": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "show",
+      "-g",
+      "{resource-group}",
+      "-n",
+      "{cluster}",
+      "--query",
+      "workloadAutoScalerProfile.keda"
+    ],
+    "risk": "read",
+    "note": "Get aks keda status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-aks-private-cluster": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "show",
+      "-g",
+      "{resource-group}",
+      "-n",
+      "{cluster}",
+      "--query",
+      "apiServerAccessProfile"
+    ],
+    "risk": "read",
+    "note": "Check aks private cluster.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-aks-workload-identity": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "show",
+      "-g",
+      "{resource-group}",
+      "-n",
+      "{cluster}",
+      "--query",
+      "securityProfile.workloadIdentity"
+    ],
+    "risk": "read",
+    "note": "Check aks workload identity.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-aks-azure-rbac": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "show",
+      "-g",
+      "{resource-group}",
+      "-n",
+      "{cluster}",
+      "--query",
+      "aadProfile"
+    ],
+    "risk": "read",
+    "note": "Check aks azure rbac.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-aks-disk-csi": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "show",
+      "-g",
+      "{resource-group}",
+      "-n",
+      "{cluster}",
+      "--query",
+      "storageProfile.diskCSIDriver"
+    ],
+    "risk": "read",
+    "note": "Check aks disk csi.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-aks-file-csi": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "show",
+      "-g",
+      "{resource-group}",
+      "-n",
+      "{cluster}",
+      "--query",
+      "storageProfile.fileCSIDriver"
+    ],
+    "risk": "read",
+    "note": "Check aks file csi.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "azure-login": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "login",
+      "--use-device-code"
+    ],
+    "risk": "change",
+    "note": "Azure login.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "azure-logout": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "logout"
+    ],
+    "risk": "change",
+    "note": "Azure logout.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "set-azure-subscription": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "account",
+      "set",
+      "--subscription",
+      "{subscription}"
+    ],
+    "risk": "change",
+    "note": "Set azure subscription.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-aks-credentials": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "get-credentials",
+      "-g",
+      "{resource-group}",
+      "-n",
+      "{cluster}"
+    ],
+    "risk": "change",
+    "note": "Get aks credentials.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "convert-aks-kubeconfig": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "kubelogin",
+      "convert-kubeconfig",
+      "-l",
+      "azurecli"
+    ],
+    "risk": "change",
+    "note": "Convert aks kubeconfig.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "login-acr": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "acr",
+      "login",
+      "-n",
+      "{registry}"
+    ],
+    "risk": "change",
+    "note": "Login acr.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "build-acr-image": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "acr",
+      "build",
+      "-r",
+      "{registry}",
+      "-t",
+      "{image}:{tag}",
+      "-f",
+      "{file}",
+      "{directory}"
+    ],
+    "risk": "change",
+    "note": "Build acr image.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "push-acr-image": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "docker",
+      "push",
+      "{registry}.azurecr.io/{image}:{tag}"
+    ],
+    "risk": "change",
+    "note": "Push acr image.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-aks-acr-integration": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "az",
+      "aks",
+      "check-acr",
+      "-g",
+      "{resource-group}",
+      "-n",
+      "{cluster}",
+      "--acr",
+      "{registry}.azurecr.io"
+    ],
+    "risk": "change",
+    "note": "Check aks acr integration.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-aks-storage-classes": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "k",
+      "get",
+      "storageclass"
+    ],
+    "risk": "read",
+    "note": "Get aks storage classes.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-aks-connectivity": {
+    "group": "19-azure-aks",
+    "cmd": [
+      "k",
+      "get",
+      "nodes"
+    ],
+    "risk": "read",
+    "note": "Check aks connectivity.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-istio-version": {
+    "group": "20-istio",
+    "cmd": [
+      "i",
+      "version"
+    ],
+    "risk": "read",
+    "note": "Get istio version.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "detect-istio-installation": {
+    "group": "20-istio",
+    "cmd": [
+      "k",
+      "get",
+      "deploy",
+      "-A",
+      "-l",
+      "app=istiod"
+    ],
+    "risk": "read",
+    "note": "Detect istio installation.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-istio-status": {
+    "group": "20-istio",
+    "cmd": [
+      "i",
+      "proxy-status"
+    ],
+    "risk": "read",
+    "note": "Get istio status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-istio-components": {
+    "group": "20-istio",
+    "cmd": [
+      "k",
+      "get",
+      "pods",
+      "-n",
+      "istio-system"
+    ],
+    "risk": "read",
+    "note": "Get istio components.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-istio-crds": {
+    "group": "20-istio",
+    "cmd": [
+      "k",
+      "get",
+      "crd",
+      "-l",
+      "app=istio"
+    ],
+    "risk": "read",
+    "note": "Get istio crds.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-istio-revisions": {
+    "group": "20-istio",
+    "cmd": [
+      "k",
+      "get",
+      "deployment",
+      "-A",
+      "-L",
+      "istio.io/rev",
+      "-l",
+      "app=istiod"
+    ],
+    "risk": "read",
+    "note": "Get istio revisions.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-istio-proxies": {
+    "group": "20-istio",
+    "cmd": [
+      "i",
+      "proxy-status"
+    ],
+    "risk": "read",
+    "note": "Get istio proxies.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-istio-proxy-status": {
+    "group": "20-istio",
+    "cmd": [
+      "i",
+      "proxy-status"
+    ],
+    "risk": "read",
+    "note": "Get istio proxy status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-istio-errors": {
+    "group": "20-istio",
+    "cmd": [
+      "k",
+      "get",
+      "events",
+      "-n",
+      "istio-system",
+      "--field-selector",
+      "type=Warning"
+    ],
+    "risk": "read",
+    "note": "Get istio errors.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "analyze-istio": {
+    "group": "20-istio",
+    "cmd": [
+      "i",
+      "analyze"
+    ],
+    "risk": "read",
+    "note": "Analyze istio.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "verify-istio-base": {
+    "group": "20-istio",
+    "cmd": [
+      "k",
+      "get",
+      "crd",
+      "gateways.networking.istio.io"
+    ],
+    "risk": "read",
+    "note": "Verify istio base.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "verify-istiod": {
+    "group": "20-istio",
+    "cmd": [
+      "k",
+      "rollout",
+      "status",
+      "deploy/istiod",
+      "-n",
+      "istio-system"
+    ],
+    "risk": "read",
+    "note": "Verify istiod.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "verify-istio-gateway": {
+    "group": "20-istio",
+    "cmd": [
+      "k",
+      "rollout",
+      "status",
+      "deploy/istio-ingress",
+      "-n",
+      "istio-ingress"
+    ],
+    "risk": "read",
+    "note": "Verify istio gateway.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "verify-sidecars": {
+    "group": "20-istio",
+    "cmd": [
+      "k",
+      "get",
+      "pods",
+      "-o",
+      "custom-columns=NAME:.metadata.name,CONTAINERS:.spec.containers[*].name"
+    ],
+    "risk": "read",
+    "note": "Verify sidecars.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-istio-listeners": {
+    "group": "20-istio",
+    "cmd": [
+      "i",
+      "proxy-config",
+      "listeners",
+      "{pod}"
+    ],
+    "risk": "read",
+    "note": "Get istio listeners.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-istio-routes": {
+    "group": "20-istio",
+    "cmd": [
+      "i",
+      "proxy-config",
+      "routes",
+      "{pod}"
+    ],
+    "risk": "read",
+    "note": "Get istio routes.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-istio-clusters": {
+    "group": "20-istio",
+    "cmd": [
+      "i",
+      "proxy-config",
+      "clusters",
+      "{pod}"
+    ],
+    "risk": "read",
+    "note": "Get istio clusters.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-istio-endpoints": {
+    "group": "20-istio",
+    "cmd": [
+      "i",
+      "proxy-config",
+      "endpoints",
+      "{pod}"
+    ],
+    "risk": "read",
+    "note": "Get istio endpoints.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-istio-certificates": {
+    "group": "20-istio",
+    "cmd": [
+      "i",
+      "proxy-config",
+      "secret",
+      "{pod}"
+    ],
+    "risk": "read",
+    "note": "Get istio certificates.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-istio-proxy-config": {
+    "group": "20-istio",
+    "cmd": [
+      "i",
+      "proxy-config",
+      "all",
+      "{pod}"
+    ],
+    "risk": "read",
+    "note": "Get istio proxy config.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-istio-gateways": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "get",
+      "gateways.networking.istio.io"
+    ],
+    "risk": "read",
+    "note": "Get istio gateways.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-istio-gateway": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "describe",
+      "gateways.networking.istio.io",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Describe istio gateway.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-istio-gateway": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "apply",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Apply a reviewed istio-gateway manifest. Verify its kind, namespace and name first.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-istio-gateway": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "delete",
+      "gateways.networking.istio.io",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete istio gateway.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-virtual-services": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "get",
+      "virtualservices"
+    ],
+    "risk": "read",
+    "note": "Get virtual services.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-virtual-service": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "describe",
+      "virtualservices",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Describe virtual service.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-virtual-service": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "apply",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Apply a reviewed virtual-service manifest. Verify its kind, namespace and name first.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-virtual-service": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "delete",
+      "virtualservices",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete virtual service.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-destination-rules": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "get",
+      "destinationrules"
+    ],
+    "risk": "read",
+    "note": "Get destination rules.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-destination-rule": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "describe",
+      "destinationrules",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Describe destination rule.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-destination-rule": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "apply",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Apply a reviewed destination-rule manifest. Verify its kind, namespace and name first.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-destination-rule": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "delete",
+      "destinationrules",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete destination rule.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-service-entrys": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "get",
+      "serviceentries"
+    ],
+    "risk": "read",
+    "note": "Get service entrys.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-service-entry": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "describe",
+      "serviceentries",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Describe service entry.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-service-entry": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "apply",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Apply a reviewed service-entry manifest. Verify its kind, namespace and name first.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-service-entry": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "delete",
+      "serviceentries",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete service entry.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-http-route": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "describe",
+      "httproutes",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Describe http route.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-http-route": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "apply",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Apply a reviewed http-route manifest. Verify its kind, namespace and name first.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-http-route": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "delete",
+      "httproutes",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete http route.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-request-authentication": {
+    "group": "22-istio-security",
+    "cmd": [
+      "k",
+      "get",
+      "requestauthentications"
+    ],
+    "risk": "read",
+    "note": "Get request authentication.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-request-authentication": {
+    "group": "22-istio-security",
+    "cmd": [
+      "k",
+      "describe",
+      "requestauthentications",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Describe request authentication.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-request-authentication": {
+    "group": "22-istio-security",
+    "cmd": [
+      "k",
+      "apply",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Apply a reviewed request-authentication manifest. Verify its kind, namespace and name first.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-request-authentication": {
+    "group": "22-istio-security",
+    "cmd": [
+      "k",
+      "delete",
+      "requestauthentications",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete request authentication.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-authorization-policies": {
+    "group": "22-istio-security",
+    "cmd": [
+      "k",
+      "get",
+      "authorizationpolicies"
+    ],
+    "risk": "read",
+    "note": "Get authorization policies.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-authorization-policy": {
+    "group": "22-istio-security",
+    "cmd": [
+      "k",
+      "describe",
+      "authorizationpolicies",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Describe authorization policy.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-authorization-policy": {
+    "group": "22-istio-security",
+    "cmd": [
+      "k",
+      "apply",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Apply a reviewed authorization-policy manifest. Verify its kind, namespace and name first.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-authorization-policy": {
+    "group": "22-istio-security",
+    "cmd": [
+      "k",
+      "delete",
+      "authorizationpolicies",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete authorization policy.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-peer-authentication": {
+    "group": "22-istio-security",
+    "cmd": [
+      "k",
+      "get",
+      "peerauthentications"
+    ],
+    "risk": "read",
+    "note": "Get peer authentication.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-peer-authentication": {
+    "group": "22-istio-security",
+    "cmd": [
+      "k",
+      "describe",
+      "peerauthentications",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Describe peer authentication.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-peer-authentication": {
+    "group": "22-istio-security",
+    "cmd": [
+      "k",
+      "apply",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Apply a reviewed peer-authentication manifest. Verify its kind, namespace and name first.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-peer-authentication": {
+    "group": "22-istio-security",
+    "cmd": [
+      "k",
+      "delete",
+      "peerauthentications",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete peer authentication.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-scaled-objects": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "get",
+      "scaledobjects"
+    ],
+    "risk": "read",
+    "note": "Get scaled objects.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-scaled-object": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "describe",
+      "scaledobjects",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Describe scaled object.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-scaled-object": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "apply",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Apply a reviewed scaled-object manifest. Verify its kind, namespace and name first.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-scaled-object": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "delete",
+      "scaledobjects",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete scaled object.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-scaled-jobs": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "get",
+      "scaledjobs"
+    ],
+    "risk": "read",
+    "note": "Get scaled jobs.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-scaled-job": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "describe",
+      "scaledjobs",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Describe scaled job.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-scaled-job": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "apply",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Apply a reviewed scaled-job manifest. Verify its kind, namespace and name first.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-scaled-job": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "delete",
+      "scaledjobs",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete scaled job.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-trigger-authentication": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "get",
+      "triggerauthentications"
+    ],
+    "risk": "read",
+    "note": "Get trigger authentication.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-trigger-authentication": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "describe",
+      "triggerauthentications",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Describe trigger authentication.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-trigger-authentication": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "apply",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Apply a reviewed trigger-authentication manifest. Verify its kind, namespace and name first.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-trigger-authentication": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "delete",
+      "triggerauthentications",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete trigger authentication.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-hpa": {
+    "group": "33-autoscaling",
+    "cmd": [
+      "k",
+      "get",
+      "hpa"
+    ],
+    "risk": "read",
+    "note": "Get hpa.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-hpa": {
+    "group": "33-autoscaling",
+    "cmd": [
+      "k",
+      "describe",
+      "hpa",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Describe hpa.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-hpa": {
+    "group": "33-autoscaling",
+    "cmd": [
+      "k",
+      "apply",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Apply a reviewed hpa manifest. Verify its kind, namespace and name first.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-hpa": {
+    "group": "33-autoscaling",
+    "cmd": [
+      "k",
+      "delete",
+      "hpa",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete hpa.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-service-monitors": {
+    "group": "34-prometheus",
+    "cmd": [
+      "k",
+      "get",
+      "servicemonitors"
+    ],
+    "risk": "read",
+    "note": "Get service monitors.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-service-monitor": {
+    "group": "34-prometheus",
+    "cmd": [
+      "k",
+      "describe",
+      "servicemonitors",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Describe service monitor.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-service-monitor": {
+    "group": "34-prometheus",
+    "cmd": [
+      "k",
+      "apply",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Apply a reviewed service-monitor manifest. Verify its kind, namespace and name first.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-service-monitor": {
+    "group": "34-prometheus",
+    "cmd": [
+      "k",
+      "delete",
+      "servicemonitors",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete service monitor.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-certificates": {
+    "group": "38-certificates",
+    "cmd": [
+      "k",
+      "get",
+      "certificates"
+    ],
+    "risk": "read",
+    "note": "Get certificates.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-certificate": {
+    "group": "38-certificates",
+    "cmd": [
+      "k",
+      "describe",
+      "certificates",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Describe certificate.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-certificate": {
+    "group": "38-certificates",
+    "cmd": [
+      "k",
+      "apply",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Apply a reviewed certificate manifest. Verify its kind, namespace and name first.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-certificate": {
+    "group": "38-certificates",
+    "cmd": [
+      "k",
+      "delete",
+      "certificates",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete certificate.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-issuers": {
+    "group": "38-certificates",
+    "cmd": [
+      "k",
+      "get",
+      "issuers"
+    ],
+    "risk": "read",
+    "note": "Get issuers.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-issuer": {
+    "group": "38-certificates",
+    "cmd": [
+      "k",
+      "describe",
+      "issuers",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Describe issuer.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-issuer": {
+    "group": "38-certificates",
+    "cmd": [
+      "k",
+      "apply",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Apply a reviewed issuer manifest. Verify its kind, namespace and name first.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-issuer": {
+    "group": "38-certificates",
+    "cmd": [
+      "k",
+      "delete",
+      "issuers",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete issuer.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cluster-issuers": {
+    "group": "38-certificates",
+    "cmd": [
+      "k",
+      "get",
+      "clusterissuers"
+    ],
+    "risk": "read",
+    "note": "Get cluster issuers.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "describe-cluster-issuer": {
+    "group": "38-certificates",
+    "cmd": [
+      "k",
+      "describe",
+      "clusterissuers",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Describe cluster issuer.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-cluster-issuer": {
+    "group": "38-certificates",
+    "cmd": [
+      "k",
+      "apply",
+      "-f",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Apply a reviewed cluster-issuer manifest. Verify its kind, namespace and name first.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-cluster-issuer": {
+    "group": "38-certificates",
+    "cmd": [
+      "k",
+      "delete",
+      "clusterissuers",
+      "{name}"
+    ],
+    "risk": "delete",
+    "note": "Delete cluster issuer.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-mtls-status": {
+    "group": "23-mtls",
+    "cmd": [
+      "k",
+      "get",
+      "peerauthentications",
+      "-A"
+    ],
+    "risk": "read",
+    "note": "Get mtls status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-destination-rule-tls": {
+    "group": "23-mtls",
+    "cmd": [
+      "k",
+      "get",
+      "destinationrules",
+      "-o",
+      "yaml"
+    ],
+    "risk": "read",
+    "note": "Get destination rule tls.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-proxy-certificates": {
+    "group": "23-mtls",
+    "cmd": [
+      "i",
+      "proxy-config",
+      "secret",
+      "{pod}"
+    ],
+    "risk": "read",
+    "note": "Get proxy certificates.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-workload-identity": {
+    "group": "23-mtls",
+    "cmd": [
+      "k",
+      "get",
+      "pod",
+      "{pod}",
+      "-o",
+      "jsonpath={.spec.serviceAccountName}"
+    ],
+    "risk": "read",
+    "note": "Get workload identity.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-certificate-expiration": {
+    "group": "23-mtls",
+    "cmd": [
+      "openssl",
+      "x509",
+      "-in",
+      "{cert}",
+      "-noout",
+      "-dates"
+    ],
+    "risk": "read",
+    "note": "Get certificate expiration.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "verify-certificate-san": {
+    "group": "23-mtls",
+    "cmd": [
+      "openssl",
+      "x509",
+      "-in",
+      "{cert}",
+      "-noout",
+      "-ext",
+      "subjectAltName"
+    ],
+    "risk": "read",
+    "note": "Verify certificate san.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "verify-certificate-expiration": {
+    "group": "23-mtls",
+    "cmd": [
+      "openssl",
+      "x509",
+      "-in",
+      "{cert}",
+      "-noout",
+      "-checkend",
+      "86400"
+    ],
+    "risk": "read",
+    "note": "Verify certificate expiration.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "validate-certificate-chain": {
+    "group": "23-mtls",
+    "cmd": [
+      "openssl",
+      "verify",
+      "-CAfile",
+      "{ca}",
+      "{cert}"
+    ],
+    "risk": "read",
+    "note": "Validate certificate chain.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "enable-mtls-strict": {
+    "group": "23-mtls",
+    "cmd": [
+      "@peer",
+      "STRICT"
+    ],
+    "risk": "change",
+    "note": "Set namespace PeerAuthentication. Review all non-mesh callers before enforcement.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "enable-mtls-permissive": {
+    "group": "23-mtls",
+    "cmd": [
+      "@peer",
+      "PERMISSIVE"
+    ],
+    "risk": "change",
+    "note": "Set namespace PeerAuthentication. Review all non-mesh callers before enforcement.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-demo-ca": {
+    "group": "23-mtls",
+    "cmd": [
+      "@tls"
+    ],
+    "risk": "change",
+    "note": "Generate an isolated lab CA, server and client certificates and Java stores in a new directory.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-keycloak-status": {
+    "group": "24-keycloak",
+    "cmd": [
+      "k",
+      "get",
+      "deployment",
+      "keycloak"
+    ],
+    "risk": "read",
+    "note": "Get keycloak status.",
+    "namespace": "identity",
+    "pattern": ""
+  },
+  "get-keycloak-pods": {
+    "group": "24-keycloak",
+    "cmd": [
+      "k",
+      "get",
+      "pods"
+    ],
+    "risk": "read",
+    "note": "Inspect the identity namespace, including other workloads sharing it.",
+    "namespace": "identity",
+    "pattern": ""
+  },
+  "get-keycloak-logs": {
+    "group": "24-keycloak",
+    "cmd": [
+      "k",
+      "logs",
+      "deployment/keycloak"
+    ],
+    "risk": "read",
+    "note": "Get keycloak logs.",
+    "namespace": "identity",
+    "pattern": ""
+  },
+  "get-keycloak-errors": {
+    "group": "24-keycloak",
+    "cmd": [
+      "k",
+      "get",
+      "events",
+      "--field-selector",
+      "type=Warning"
+    ],
+    "risk": "read",
+    "note": "Inspect the identity namespace, including other workloads sharing it.",
+    "namespace": "identity",
+    "pattern": ""
+  },
+  "get-keycloak-service": {
+    "group": "24-keycloak",
+    "cmd": [
+      "k",
+      "get",
+      "svc",
+      "keycloak"
+    ],
+    "risk": "read",
+    "note": "Get keycloak service.",
+    "namespace": "identity",
+    "pattern": ""
+  },
+  "port-forward-keycloak": {
+    "group": "24-keycloak",
+    "cmd": [
+      "k",
+      "port-forward",
+      "svc/keycloak",
+      "{port}:{target-port}"
+    ],
+    "risk": "read",
+    "note": "Port forward keycloak.",
+    "namespace": "identity",
+    "pattern": ""
+  },
+  "restart-keycloak": {
+    "group": "24-keycloak",
+    "cmd": [
+      "k",
+      "rollout",
+      "restart",
+      "deploy/keycloak"
+    ],
+    "risk": "change",
+    "note": "Restart keycloak.",
+    "namespace": "identity",
+    "pattern": ""
+  },
+  "scale-keycloak": {
+    "group": "24-keycloak",
+    "cmd": [
+      "k",
+      "scale",
+      "deploy/keycloak",
+      "--replicas={replicas}"
+    ],
+    "risk": "change",
+    "note": "Scale keycloak.",
+    "namespace": "identity",
+    "pattern": ""
+  },
+  "check-keycloak-discovery": {
+    "group": "24-keycloak",
+    "cmd": [
+      "curl",
+      "-fsS",
+      "{issuer}/.well-known/openid-configuration"
+    ],
+    "risk": "read",
+    "note": "Check keycloak discovery.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-keycloak-jwks": {
+    "group": "24-keycloak",
+    "cmd": [
+      "curl",
+      "-fsS",
+      "{issuer}/protocol/openid-connect/certs"
+    ],
+    "risk": "read",
+    "note": "Check keycloak jwks.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-postgresql-status": {
+    "group": "28-postgresql",
+    "cmd": [
+      "k",
+      "get",
+      "sts",
+      "postgresql"
+    ],
+    "risk": "read",
+    "note": "Get postgresql status.",
+    "namespace": "database",
+    "pattern": ""
+  },
+  "get-postgresql-pods": {
+    "group": "28-postgresql",
+    "cmd": [
+      "k",
+      "get",
+      "pods",
+      "-l",
+      "app=postgresql"
+    ],
+    "risk": "read",
+    "note": "Get postgresql pods.",
+    "namespace": "database",
+    "pattern": ""
+  },
+  "get-postgresql-service": {
+    "group": "28-postgresql",
+    "cmd": [
+      "k",
+      "get",
+      "svc",
+      "postgresql"
+    ],
+    "risk": "read",
+    "note": "Get postgresql service.",
+    "namespace": "database",
+    "pattern": ""
+  },
+  "get-postgresql-storage": {
+    "group": "28-postgresql",
+    "cmd": [
+      "k",
+      "get",
+      "pvc"
+    ],
+    "risk": "read",
+    "note": "Get postgresql storage.",
+    "namespace": "database",
+    "pattern": ""
+  },
+  "get-postgresql-logs": {
+    "group": "28-postgresql",
+    "cmd": [
+      "k",
+      "logs",
+      "sts/postgresql"
+    ],
+    "risk": "read",
+    "note": "Get postgresql logs.",
+    "namespace": "database",
+    "pattern": ""
+  },
+  "get-postgresql-errors": {
+    "group": "28-postgresql",
+    "cmd": [
+      "k",
+      "get",
+      "events",
+      "--field-selector",
+      "type=Warning"
+    ],
+    "risk": "read",
+    "note": "Get postgresql errors.",
+    "namespace": "database",
+    "pattern": ""
+  },
+  "get-postgresql-connections": {
+    "group": "28-postgresql",
+    "cmd": [
+      "k",
+      "exec",
+      "postgresql-0",
+      "--",
+      "psql",
+      "-U",
+      "keycloak",
+      "-d",
+      "keycloak",
+      "-c",
+      "select count(*) from pg_stat_activity"
+    ],
+    "risk": "read",
+    "note": "Get postgresql connections.",
+    "namespace": "database",
+    "pattern": ""
+  },
+  "check-postgresql-readiness": {
+    "group": "28-postgresql",
+    "cmd": [
+      "k",
+      "exec",
+      "postgresql-0",
+      "--",
+      "pg_isready",
+      "-U",
+      "keycloak"
+    ],
+    "risk": "read",
+    "note": "Check postgresql readiness.",
+    "namespace": "database",
+    "pattern": ""
+  },
+  "list-postgresql-databases": {
+    "group": "28-postgresql",
+    "cmd": [
+      "k",
+      "exec",
+      "postgresql-0",
+      "--",
+      "psql",
+      "-U",
+      "keycloak",
+      "-l"
+    ],
+    "risk": "read",
+    "note": "List postgresql databases.",
+    "namespace": "database",
+    "pattern": ""
+  },
+  "port-forward-postgresql": {
+    "group": "28-postgresql",
+    "cmd": [
+      "k",
+      "port-forward",
+      "svc/postgresql",
+      "{port}:5432"
+    ],
+    "risk": "read",
+    "note": "Port forward postgresql.",
+    "namespace": "database",
+    "pattern": ""
+  },
+  "clean-java-project": {
+    "group": "29-java-build",
+    "cmd": [
+      "mvn",
+      "-f",
+      "{root}/applications/{name}/pom.xml",
+      "clean"
+    ],
+    "risk": "change",
+    "note": "Clean java project.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "compile-java-project": {
+    "group": "29-java-build",
+    "cmd": [
+      "mvn",
+      "-f",
+      "{root}/applications/{name}/pom.xml",
+      "compile"
+    ],
+    "risk": "change",
+    "note": "Compile java project.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "test-java-project": {
+    "group": "29-java-build",
+    "cmd": [
+      "mvn",
+      "-f",
+      "{root}/applications/{name}/pom.xml",
+      "test"
+    ],
+    "risk": "change",
+    "note": "Test java project.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "package-java-project": {
+    "group": "29-java-build",
+    "cmd": [
+      "mvn",
+      "-f",
+      "{root}/applications/{name}/pom.xml",
+      "package"
+    ],
+    "risk": "change",
+    "note": "Package java project.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "build-java-application": {
+    "group": "29-java-build",
+    "cmd": [
+      "mvn",
+      "-f",
+      "{root}/applications/{name}/pom.xml",
+      "clean",
+      "package"
+    ],
+    "risk": "change",
+    "note": "Build java application.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "run-java-application": {
+    "group": "29-java-build",
+    "cmd": [
+      "java",
+      "-jar",
+      "{root}/applications/{name}/target/app.jar"
+    ],
+    "risk": "change",
+    "note": "Run java application.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "build-java-docker-image": {
+    "group": "29-java-build",
+    "cmd": [
+      "docker",
+      "build",
+      "-t",
+      "{image}:{tag}",
+      "{root}/applications/{name}"
+    ],
+    "risk": "change",
+    "note": "Build java docker image.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "push-java-docker-image": {
+    "group": "29-java-build",
+    "cmd": [
+      "docker",
+      "push",
+      "{image}:{tag}"
+    ],
+    "risk": "change",
+    "note": "Push java docker image.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "load-java-image-kind": {
+    "group": "29-java-build",
+    "cmd": [
+      "kind",
+      "load",
+      "docker-image",
+      "{image}:{tag}",
+      "--name",
+      "{cluster}"
+    ],
+    "risk": "change",
+    "note": "Load java image kind.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "deploy-java-admin": {
+    "group": "30-java-deploy",
+    "cmd": [
+      "h",
+      "upgrade",
+      "--install",
+      "java-admin",
+      "{root}/helm/java-application",
+      "--set-string",
+      "name=java-admin",
+      "--set-string",
+      "image={image}:{tag}",
+      "--set",
+      "replicas={replicas}",
+      "--wait"
+    ],
+    "risk": "change",
+    "note": "Deploy java admin.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "deploy-java-api-server": {
+    "group": "30-java-deploy",
+    "cmd": [
+      "h",
+      "upgrade",
+      "--install",
+      "java-api-server",
+      "{root}/helm/java-application",
+      "--set-string",
+      "name=java-api-server",
+      "--set-string",
+      "image={image}:{tag}",
+      "--set",
+      "replicas={replicas}",
+      "--wait"
+    ],
+    "risk": "change",
+    "note": "Deploy java api server.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "deploy-java-home": {
+    "group": "30-java-deploy",
+    "cmd": [
+      "h",
+      "upgrade",
+      "--install",
+      "java-home",
+      "{root}/helm/java-application",
+      "--set-string",
+      "name=java-home",
+      "--set-string",
+      "image={image}:{tag}",
+      "--set",
+      "replicas={replicas}",
+      "--wait"
+    ],
+    "risk": "change",
+    "note": "Deploy java home.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "deploy-java-mtls-client": {
+    "group": "30-java-deploy",
+    "cmd": [
+      "h",
+      "upgrade",
+      "--install",
+      "java-mtls-client",
+      "{root}/helm/java-application",
+      "--set-string",
+      "name=java-mtls-client",
+      "--set-string",
+      "image={image}:{tag}",
+      "--set",
+      "replicas={replicas}",
+      "--wait"
+    ],
+    "risk": "change",
+    "note": "Deploy java mtls client.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "deploy-java-mtls-server": {
+    "group": "30-java-deploy",
+    "cmd": [
+      "h",
+      "upgrade",
+      "--install",
+      "java-mtls-server",
+      "{root}/helm/java-application",
+      "--set-string",
+      "name=java-mtls-server",
+      "--set-string",
+      "image={image}:{tag}",
+      "--set",
+      "replicas={replicas}",
+      "--wait"
+    ],
+    "risk": "change",
+    "note": "Deploy java mtls server.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "deploy-java-service-client": {
+    "group": "30-java-deploy",
+    "cmd": [
+      "h",
+      "upgrade",
+      "--install",
+      "java-service-client",
+      "{root}/helm/java-application",
+      "--set-string",
+      "name=java-service-client",
+      "--set-string",
+      "image={image}:{tag}",
+      "--set",
+      "replicas={replicas}",
+      "--wait"
+    ],
+    "risk": "change",
+    "note": "Deploy java service client.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "deploy-java-web-client": {
+    "group": "30-java-deploy",
+    "cmd": [
+      "h",
+      "upgrade",
+      "--install",
+      "java-web-client",
+      "{root}/helm/java-application",
+      "--set-string",
+      "name=java-web-client",
+      "--set-string",
+      "image={image}:{tag}",
+      "--set",
+      "replicas={replicas}",
+      "--wait"
+    ],
+    "risk": "change",
+    "note": "Deploy java web client.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-java-application-status": {
+    "group": "30-java-deploy",
+    "cmd": [
+      "k",
+      "get",
+      "deploy",
+      "{deployment}"
+    ],
+    "risk": "read",
+    "note": "Get java application status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-java-application-logs": {
+    "group": "30-java-deploy",
+    "cmd": [
+      "k",
+      "logs",
+      "deploy/{deployment}"
+    ],
+    "risk": "read",
+    "note": "Get java application logs.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "delete-java-application": {
+    "group": "30-java-deploy",
+    "cmd": [
+      "h",
+      "uninstall",
+      "{release}"
+    ],
+    "risk": "delete",
+    "note": "Delete java application.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-keda-status": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "get",
+      "deployment",
+      "keda-operator"
+    ],
+    "risk": "read",
+    "note": "Get keda status.",
+    "namespace": "keda",
+    "pattern": ""
+  },
+  "get-keda-pods": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "get",
+      "pods"
+    ],
+    "risk": "read",
+    "note": "Get keda pods.",
+    "namespace": "keda",
+    "pattern": ""
+  },
+  "get-keda-logs": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "logs",
+      "deployment/keda-operator"
+    ],
+    "risk": "read",
+    "note": "Get keda logs.",
+    "namespace": "keda",
+    "pattern": ""
+  },
+  "get-keda-errors": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "get",
+      "events",
+      "--field-selector",
+      "type=Warning"
+    ],
+    "risk": "read",
+    "note": "Get keda errors.",
+    "namespace": "keda",
+    "pattern": ""
+  },
+  "get-keda-service": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "get",
+      "svc",
+      "keda-operator"
+    ],
+    "risk": "read",
+    "note": "Get keda service.",
+    "namespace": "keda",
+    "pattern": ""
+  },
+  "port-forward-keda": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "port-forward",
+      "svc/keda-operator",
+      "{port}:{target-port}"
+    ],
+    "risk": "read",
+    "note": "Port forward keda.",
+    "namespace": "keda",
+    "pattern": ""
+  },
+  "detect-keda-installation": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "get",
+      "deploy",
+      "-A",
+      "-l",
+      "app.kubernetes.io/name=keda-operator"
+    ],
+    "risk": "read",
+    "note": "Detect keda installation.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-keda-operator-status": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "get",
+      "deploy",
+      "keda-operator",
+      "-n",
+      "keda"
+    ],
+    "risk": "read",
+    "note": "Get keda operator status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-keda-metrics-server": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "get",
+      "apiservice",
+      "v1beta1.external.metrics.k8s.io"
+    ],
+    "risk": "read",
+    "note": "Get keda metrics server.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-keda-webhook-status": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "get",
+      "validatingwebhookconfigurations"
+    ],
+    "risk": "read",
+    "note": "Get keda webhook status.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-keda-metrics": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "get",
+      "--raw=/apis/external.metrics.k8s.io/v1beta1"
+    ],
+    "risk": "read",
+    "note": "Get keda metrics.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "watch-keda-scaling": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "get",
+      "scaledobjects",
+      "-w"
+    ],
+    "risk": "read",
+    "note": "Watch keda scaling.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "pause-scaled-object": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "annotate",
+      "scaledobject",
+      "{name}",
+      "autoscaling.keda.sh/paused=true",
+      "--overwrite"
+    ],
+    "risk": "change",
+    "note": "Pause scaled object.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "resume-scaled-object": {
+    "group": "32-keda",
+    "cmd": [
+      "k",
+      "annotate",
+      "scaledobject",
+      "{name}",
+      "autoscaling.keda.sh/paused-",
+      "--overwrite"
+    ],
+    "risk": "change",
+    "note": "Resume scaled object.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "watch-hpa": {
+    "group": "33-autoscaling",
+    "cmd": [
+      "k",
+      "get",
+      "hpa",
+      "-w"
+    ],
+    "risk": "read",
+    "note": "Watch hpa.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-resource-metrics": {
+    "group": "33-autoscaling",
+    "cmd": [
+      "k",
+      "top",
+      "pods"
+    ],
+    "risk": "read",
+    "note": "Get resource metrics.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "watch-replica-count": {
+    "group": "33-autoscaling",
+    "cmd": [
+      "k",
+      "get",
+      "deploy",
+      "{deployment}",
+      "-w"
+    ],
+    "risk": "read",
+    "note": "Watch replica count.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-prometheus-targets": {
+    "group": "34-prometheus",
+    "cmd": [
+      "curl",
+      "-fsS",
+      "{prometheus}/api/v1/targets"
+    ],
+    "risk": "read",
+    "note": "Get prometheus targets.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-prometheus-rules": {
+    "group": "34-prometheus",
+    "cmd": [
+      "curl",
+      "-fsS",
+      "{prometheus}/api/v1/rules"
+    ],
+    "risk": "read",
+    "note": "Get prometheus rules.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-prometheus-alerts": {
+    "group": "34-prometheus",
+    "cmd": [
+      "curl",
+      "-fsS",
+      "{prometheus}/api/v1/alerts"
+    ],
+    "risk": "read",
+    "note": "Get prometheus alerts.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-prometheus-metrics": {
+    "group": "34-prometheus",
+    "cmd": [
+      "curl",
+      "-fsS",
+      "{prometheus}/api/v1/label/__name__/values"
+    ],
+    "risk": "read",
+    "note": "Get prometheus metrics.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "query-prometheus": {
+    "group": "34-prometheus",
+    "cmd": [
+      "curl",
+      "-fsSG",
+      "{prometheus}/api/v1/query",
+      "--data-urlencode",
+      "query={query}"
+    ],
+    "risk": "read",
+    "note": "Query prometheus.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "query-prometheus-range": {
+    "group": "34-prometheus",
+    "cmd": [
+      "curl",
+      "-fsSG",
+      "{prometheus}/api/v1/query_range",
+      "--data-urlencode",
+      "query={query}",
+      "--data-urlencode",
+      "start={start}",
+      "--data-urlencode",
+      "end={end}",
+      "--data-urlencode",
+      "step={step}"
+    ],
+    "risk": "read",
+    "note": "Query prometheus range.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pod-monitors": {
+    "group": "34-prometheus",
+    "cmd": [
+      "k",
+      "get",
+      "podmonitors"
+    ],
+    "risk": "read",
+    "note": "Get pod monitors.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-grafana-status": {
+    "group": "35-grafana",
+    "cmd": [
+      "k",
+      "get",
+      "deployment",
+      "grafana"
+    ],
+    "risk": "read",
+    "note": "Get grafana status.",
+    "namespace": "monitoring",
+    "pattern": ""
+  },
+  "get-grafana-pods": {
+    "group": "35-grafana",
+    "cmd": [
+      "k",
+      "get",
+      "pods"
+    ],
+    "risk": "read",
+    "note": "Get grafana pods.",
+    "namespace": "monitoring",
+    "pattern": ""
+  },
+  "get-grafana-logs": {
+    "group": "35-grafana",
+    "cmd": [
+      "k",
+      "logs",
+      "deployment/grafana"
+    ],
+    "risk": "read",
+    "note": "Get grafana logs.",
+    "namespace": "monitoring",
+    "pattern": ""
+  },
+  "get-grafana-errors": {
+    "group": "35-grafana",
+    "cmd": [
+      "k",
+      "get",
+      "events",
+      "--field-selector",
+      "type=Warning"
+    ],
+    "risk": "read",
+    "note": "Get grafana errors.",
+    "namespace": "monitoring",
+    "pattern": ""
+  },
+  "get-grafana-service": {
+    "group": "35-grafana",
+    "cmd": [
+      "k",
+      "get",
+      "svc",
+      "grafana"
+    ],
+    "risk": "read",
+    "note": "Get grafana service.",
+    "namespace": "monitoring",
+    "pattern": ""
+  },
+  "port-forward-grafana": {
+    "group": "35-grafana",
+    "cmd": [
+      "k",
+      "port-forward",
+      "svc/grafana",
+      "{port}:{target-port}"
+    ],
+    "risk": "read",
+    "note": "Port forward grafana.",
+    "namespace": "monitoring",
+    "pattern": ""
+  },
+  "get-kiali-status": {
+    "group": "36-kiali",
+    "cmd": [
+      "k",
+      "get",
+      "deployment",
+      "kiali"
+    ],
+    "risk": "read",
+    "note": "Get kiali status.",
+    "namespace": "istio-system",
+    "pattern": ""
+  },
+  "get-kiali-pods": {
+    "group": "36-kiali",
+    "cmd": [
+      "k",
+      "get",
+      "pods"
+    ],
+    "risk": "read",
+    "note": "Get kiali pods.",
+    "namespace": "istio-system",
+    "pattern": ""
+  },
+  "get-kiali-logs": {
+    "group": "36-kiali",
+    "cmd": [
+      "k",
+      "logs",
+      "deployment/kiali"
+    ],
+    "risk": "read",
+    "note": "Get kiali logs.",
+    "namespace": "istio-system",
+    "pattern": ""
+  },
+  "get-kiali-errors": {
+    "group": "36-kiali",
+    "cmd": [
+      "k",
+      "get",
+      "events",
+      "--field-selector",
+      "type=Warning"
+    ],
+    "risk": "read",
+    "note": "Get kiali errors.",
+    "namespace": "istio-system",
+    "pattern": ""
+  },
+  "get-kiali-service": {
+    "group": "36-kiali",
+    "cmd": [
+      "k",
+      "get",
+      "svc",
+      "kiali"
+    ],
+    "risk": "read",
+    "note": "Get kiali service.",
+    "namespace": "istio-system",
+    "pattern": ""
+  },
+  "port-forward-kiali": {
+    "group": "36-kiali",
+    "cmd": [
+      "k",
+      "port-forward",
+      "svc/kiali",
+      "{port}:{target-port}"
+    ],
+    "risk": "read",
+    "note": "Port forward kiali.",
+    "namespace": "istio-system",
+    "pattern": ""
+  },
+  "get-cert-manager-status": {
+    "group": "38-certificates",
+    "cmd": [
+      "k",
+      "get",
+      "deployment",
+      "cert-manager"
+    ],
+    "risk": "read",
+    "note": "Get cert manager status.",
+    "namespace": "cert-manager",
+    "pattern": ""
+  },
+  "get-cert-manager-pods": {
+    "group": "38-certificates",
+    "cmd": [
+      "k",
+      "get",
+      "pods"
+    ],
+    "risk": "read",
+    "note": "Get cert manager pods.",
+    "namespace": "cert-manager",
+    "pattern": ""
+  },
+  "get-cert-manager-logs": {
+    "group": "38-certificates",
+    "cmd": [
+      "k",
+      "logs",
+      "deployment/cert-manager"
+    ],
+    "risk": "read",
+    "note": "Get cert manager logs.",
+    "namespace": "cert-manager",
+    "pattern": ""
+  },
+  "get-cert-manager-errors": {
+    "group": "38-certificates",
+    "cmd": [
+      "k",
+      "get",
+      "events",
+      "--field-selector",
+      "type=Warning"
+    ],
+    "risk": "read",
+    "note": "Get cert manager errors.",
+    "namespace": "cert-manager",
+    "pattern": ""
+  },
+  "get-cert-manager-service": {
+    "group": "38-certificates",
+    "cmd": [
+      "k",
+      "get",
+      "svc",
+      "cert-manager"
+    ],
+    "risk": "read",
+    "note": "Get cert manager service.",
+    "namespace": "cert-manager",
+    "pattern": ""
+  },
+  "port-forward-cert-manager": {
+    "group": "38-certificates",
+    "cmd": [
+      "k",
+      "port-forward",
+      "svc/cert-manager",
+      "{port}:{target-port}"
+    ],
+    "risk": "read",
+    "note": "Port forward cert manager.",
+    "namespace": "cert-manager",
+    "pattern": ""
+  },
+  "get-prometheus-status": {
+    "group": "34-prometheus",
+    "cmd": [
+      "k",
+      "get",
+      "prometheus"
+    ],
+    "risk": "read",
+    "note": "Get prometheus status.",
+    "namespace": "monitoring",
+    "pattern": ""
+  },
+  "port-forward-prometheus": {
+    "group": "34-prometheus",
+    "cmd": [
+      "k",
+      "port-forward",
+      "svc/prometheus-operated",
+      "{port}:9090"
+    ],
+    "risk": "read",
+    "note": "Port forward prometheus.",
+    "namespace": "monitoring",
+    "pattern": ""
+  },
+  "install-istio-base": {
+    "group": "20-istio",
+    "cmd": [
+      "h",
+      "install",
+      "istio-base",
+      "base",
+      "--repo",
+      "https://istio-release.storage.googleapis.com/charts",
+      "--version",
+      "1.29.2",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage istio-base using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "istio-system",
+    "pattern": ""
+  },
+  "upgrade-istio-base": {
+    "group": "20-istio",
+    "cmd": [
+      "h",
+      "upgrade",
+      "istio-base",
+      "base",
+      "--repo",
+      "https://istio-release.storage.googleapis.com/charts",
+      "--version",
+      "1.29.2",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage istio-base using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "istio-system",
+    "pattern": ""
+  },
+  "uninstall-istio-base": {
+    "group": "20-istio",
+    "cmd": [
+      "h",
+      "uninstall",
+      "istio-base"
+    ],
+    "risk": "delete",
+    "note": "Uninstall istio base.",
+    "namespace": "istio-system",
+    "pattern": ""
+  },
+  "install-istiod": {
+    "group": "20-istio",
+    "cmd": [
+      "h",
+      "install",
+      "istiod",
+      "istiod",
+      "--repo",
+      "https://istio-release.storage.googleapis.com/charts",
+      "--version",
+      "1.29.2",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage istiod using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "istio-system",
+    "pattern": ""
+  },
+  "upgrade-istiod": {
+    "group": "20-istio",
+    "cmd": [
+      "h",
+      "upgrade",
+      "istiod",
+      "istiod",
+      "--repo",
+      "https://istio-release.storage.googleapis.com/charts",
+      "--version",
+      "1.29.2",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage istiod using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "istio-system",
+    "pattern": ""
+  },
+  "uninstall-istiod": {
+    "group": "20-istio",
+    "cmd": [
+      "h",
+      "uninstall",
+      "istiod"
+    ],
+    "risk": "delete",
+    "note": "Uninstall istiod.",
+    "namespace": "istio-system",
+    "pattern": ""
+  },
+  "install-istio-gateway": {
+    "group": "20-istio",
+    "cmd": [
+      "h",
+      "install",
+      "istio-ingress",
+      "gateway",
+      "--repo",
+      "https://istio-release.storage.googleapis.com/charts",
+      "--version",
+      "1.29.2",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s",
+      "--set",
+      "service.type=ClusterIP"
+    ],
+    "risk": "change",
+    "note": "Manage istio-gateway using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "istio-ingress",
+    "pattern": ""
+  },
+  "upgrade-istio-gateway": {
+    "group": "20-istio",
+    "cmd": [
+      "h",
+      "upgrade",
+      "istio-ingress",
+      "gateway",
+      "--repo",
+      "https://istio-release.storage.googleapis.com/charts",
+      "--version",
+      "1.29.2",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s",
+      "--set",
+      "service.type=ClusterIP"
+    ],
+    "risk": "change",
+    "note": "Manage istio-gateway using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "istio-ingress",
+    "pattern": ""
+  },
+  "uninstall-istio-gateway": {
+    "group": "20-istio",
+    "cmd": [
+      "h",
+      "uninstall",
+      "istio-ingress"
+    ],
+    "risk": "delete",
+    "note": "Uninstall istio gateway.",
+    "namespace": "istio-ingress",
+    "pattern": ""
+  },
+  "install-keda": {
+    "group": "32-keda",
+    "cmd": [
+      "h",
+      "install",
+      "keda",
+      "keda",
+      "--repo",
+      "https://kedacore.github.io/charts",
+      "--version",
+      "2.21.2",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage keda using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "keda",
+    "pattern": ""
+  },
+  "upgrade-keda": {
+    "group": "32-keda",
+    "cmd": [
+      "h",
+      "upgrade",
+      "keda",
+      "keda",
+      "--repo",
+      "https://kedacore.github.io/charts",
+      "--version",
+      "2.21.2",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage keda using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "keda",
+    "pattern": ""
+  },
+  "uninstall-keda": {
+    "group": "32-keda",
+    "cmd": [
+      "h",
+      "uninstall",
+      "keda"
+    ],
+    "risk": "delete",
+    "note": "Uninstall keda.",
+    "namespace": "keda",
+    "pattern": ""
+  },
+  "install-prometheus": {
+    "group": "34-prometheus",
+    "cmd": [
+      "h",
+      "install",
+      "prometheus",
+      "kube-prometheus-stack",
+      "--repo",
+      "https://prometheus-community.github.io/helm-charts",
+      "--version",
+      "96.11.1",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s",
+      "--set",
+      "grafana.enabled=false"
+    ],
+    "risk": "change",
+    "note": "Manage prometheus using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "monitoring",
+    "pattern": ""
+  },
+  "upgrade-prometheus": {
+    "group": "34-prometheus",
+    "cmd": [
+      "h",
+      "upgrade",
+      "prometheus",
+      "kube-prometheus-stack",
+      "--repo",
+      "https://prometheus-community.github.io/helm-charts",
+      "--version",
+      "96.11.1",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s",
+      "--set",
+      "grafana.enabled=false"
+    ],
+    "risk": "change",
+    "note": "Manage prometheus using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "monitoring",
+    "pattern": ""
+  },
+  "uninstall-prometheus": {
+    "group": "34-prometheus",
+    "cmd": [
+      "h",
+      "uninstall",
+      "prometheus"
+    ],
+    "risk": "delete",
+    "note": "Uninstall prometheus.",
+    "namespace": "monitoring",
+    "pattern": ""
+  },
+  "install-grafana": {
+    "group": "35-grafana",
+    "cmd": [
+      "h",
+      "install",
+      "grafana",
+      "grafana",
+      "--repo",
+      "https://grafana.github.io/helm-charts",
+      "--version",
+      "10.5.15",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage grafana using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "monitoring",
+    "pattern": ""
+  },
+  "upgrade-grafana": {
+    "group": "35-grafana",
+    "cmd": [
+      "h",
+      "upgrade",
+      "grafana",
+      "grafana",
+      "--repo",
+      "https://grafana.github.io/helm-charts",
+      "--version",
+      "10.5.15",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage grafana using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "monitoring",
+    "pattern": ""
+  },
+  "uninstall-grafana": {
+    "group": "35-grafana",
+    "cmd": [
+      "h",
+      "uninstall",
+      "grafana"
+    ],
+    "risk": "delete",
+    "note": "Uninstall grafana.",
+    "namespace": "monitoring",
+    "pattern": ""
+  },
+  "install-kiali": {
+    "group": "36-kiali",
+    "cmd": [
+      "h",
+      "install",
+      "kiali",
+      "kiali-server",
+      "--repo",
+      "https://kiali.org/helm-charts",
+      "--version",
+      "2.36.1",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s",
+      "--set",
+      "external_services.prometheus.url=http://prometheus-operated.monitoring.svc:9090"
+    ],
+    "risk": "change",
+    "note": "Manage kiali using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "istio-system",
+    "pattern": ""
+  },
+  "upgrade-kiali": {
+    "group": "36-kiali",
+    "cmd": [
+      "h",
+      "upgrade",
+      "kiali",
+      "kiali-server",
+      "--repo",
+      "https://kiali.org/helm-charts",
+      "--version",
+      "2.36.1",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s",
+      "--set",
+      "external_services.prometheus.url=http://prometheus-operated.monitoring.svc:9090"
+    ],
+    "risk": "change",
+    "note": "Manage kiali using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "istio-system",
+    "pattern": ""
+  },
+  "uninstall-kiali": {
+    "group": "36-kiali",
+    "cmd": [
+      "h",
+      "uninstall",
+      "kiali"
+    ],
+    "risk": "delete",
+    "note": "Uninstall kiali.",
+    "namespace": "istio-system",
+    "pattern": ""
+  },
+  "install-cert-manager": {
+    "group": "38-certificates",
+    "cmd": [
+      "h",
+      "install",
+      "cert-manager",
+      "cert-manager",
+      "--repo",
+      "https://charts.jetstack.io",
+      "--version",
+      "v1.22.0",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s",
+      "--set",
+      "crds.enabled=true"
+    ],
+    "risk": "change",
+    "note": "Manage cert-manager using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "cert-manager",
+    "pattern": ""
+  },
+  "upgrade-cert-manager": {
+    "group": "38-certificates",
+    "cmd": [
+      "h",
+      "upgrade",
+      "cert-manager",
+      "cert-manager",
+      "--repo",
+      "https://charts.jetstack.io",
+      "--version",
+      "v1.22.0",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s",
+      "--set",
+      "crds.enabled=true"
+    ],
+    "risk": "change",
+    "note": "Manage cert-manager using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "cert-manager",
+    "pattern": ""
+  },
+  "uninstall-cert-manager": {
+    "group": "38-certificates",
+    "cmd": [
+      "h",
+      "uninstall",
+      "cert-manager"
+    ],
+    "risk": "delete",
+    "note": "Uninstall cert manager.",
+    "namespace": "cert-manager",
+    "pattern": ""
+  },
+  "install-metrics-server": {
+    "group": "48-optional-components",
+    "cmd": [
+      "h",
+      "install",
+      "metrics-server",
+      "metrics-server",
+      "--repo",
+      "https://kubernetes-sigs.github.io/metrics-server",
+      "--version",
+      "3.14.0",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage metrics-server using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "kube-system",
+    "pattern": ""
+  },
+  "upgrade-metrics-server": {
+    "group": "48-optional-components",
+    "cmd": [
+      "h",
+      "upgrade",
+      "metrics-server",
+      "metrics-server",
+      "--repo",
+      "https://kubernetes-sigs.github.io/metrics-server",
+      "--version",
+      "3.14.0",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage metrics-server using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "kube-system",
+    "pattern": ""
+  },
+  "uninstall-metrics-server": {
+    "group": "48-optional-components",
+    "cmd": [
+      "h",
+      "uninstall",
+      "metrics-server"
+    ],
+    "risk": "delete",
+    "note": "Uninstall metrics server.",
+    "namespace": "kube-system",
+    "pattern": ""
+  },
+  "install-oauth2-proxy": {
+    "group": "31-sso",
+    "cmd": [
+      "h",
+      "install",
+      "oauth2-proxy",
+      "oauth2-proxy",
+      "--repo",
+      "https://oauth2-proxy.github.io/manifests",
+      "--version",
+      "10.7.4",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s",
+      "-f",
+      "{values}"
+    ],
+    "risk": "change",
+    "note": "Manage oauth2-proxy using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "identity",
+    "pattern": ""
+  },
+  "upgrade-oauth2-proxy": {
+    "group": "31-sso",
+    "cmd": [
+      "h",
+      "upgrade",
+      "oauth2-proxy",
+      "oauth2-proxy",
+      "--repo",
+      "https://oauth2-proxy.github.io/manifests",
+      "--version",
+      "10.7.4",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s",
+      "-f",
+      "{values}"
+    ],
+    "risk": "change",
+    "note": "Manage oauth2-proxy using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "identity",
+    "pattern": ""
+  },
+  "uninstall-oauth2-proxy": {
+    "group": "31-sso",
+    "cmd": [
+      "h",
+      "uninstall",
+      "oauth2-proxy"
+    ],
+    "risk": "delete",
+    "note": "Uninstall oauth2 proxy.",
+    "namespace": "identity",
+    "pattern": ""
+  },
+  "install-opentelemetry": {
+    "group": "37-tracing",
+    "cmd": [
+      "h",
+      "install",
+      "opentelemetry",
+      "opentelemetry-collector",
+      "--repo",
+      "https://open-telemetry.github.io/opentelemetry-helm-charts",
+      "--version",
+      "0.185.0",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s",
+      "-f",
+      "{values}"
+    ],
+    "risk": "change",
+    "note": "Manage opentelemetry using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "monitoring",
+    "pattern": ""
+  },
+  "upgrade-opentelemetry": {
+    "group": "37-tracing",
+    "cmd": [
+      "h",
+      "upgrade",
+      "opentelemetry",
+      "opentelemetry-collector",
+      "--repo",
+      "https://open-telemetry.github.io/opentelemetry-helm-charts",
+      "--version",
+      "0.185.0",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s",
+      "-f",
+      "{values}"
+    ],
+    "risk": "change",
+    "note": "Manage opentelemetry using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "monitoring",
+    "pattern": ""
+  },
+  "uninstall-opentelemetry": {
+    "group": "37-tracing",
+    "cmd": [
+      "h",
+      "uninstall",
+      "opentelemetry"
+    ],
+    "risk": "delete",
+    "note": "Uninstall opentelemetry.",
+    "namespace": "monitoring",
+    "pattern": ""
+  },
+  "install-keycloak": {
+    "group": "24-keycloak",
+    "cmd": [
+      "h",
+      "install",
+      "keycloak",
+      "{root}/helm/keycloak",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage keycloak using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "identity",
+    "pattern": ""
+  },
+  "upgrade-keycloak": {
+    "group": "24-keycloak",
+    "cmd": [
+      "h",
+      "upgrade",
+      "keycloak",
+      "{root}/helm/keycloak",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage keycloak using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "identity",
+    "pattern": ""
+  },
+  "uninstall-keycloak": {
+    "group": "24-keycloak",
+    "cmd": [
+      "h",
+      "uninstall",
+      "keycloak"
+    ],
+    "risk": "delete",
+    "note": "Uninstall keycloak.",
+    "namespace": "identity",
+    "pattern": ""
+  },
+  "install-keycloak-realm": {
+    "group": "25-keycloak-realms",
+    "cmd": [
+      "h",
+      "install",
+      "keycloak-realm",
+      "{root}/helm/keycloak-realm",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage keycloak-realm using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "identity",
+    "pattern": ""
+  },
+  "upgrade-keycloak-realm": {
+    "group": "25-keycloak-realms",
+    "cmd": [
+      "h",
+      "upgrade",
+      "keycloak-realm",
+      "{root}/helm/keycloak-realm",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage keycloak-realm using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "identity",
+    "pattern": ""
+  },
+  "uninstall-keycloak-realm": {
+    "group": "25-keycloak-realms",
+    "cmd": [
+      "h",
+      "uninstall",
+      "keycloak-realm"
+    ],
+    "risk": "delete",
+    "note": "Uninstall keycloak realm.",
+    "namespace": "identity",
+    "pattern": ""
+  },
+  "install-postgresql": {
+    "group": "28-postgresql",
+    "cmd": [
+      "h",
+      "install",
+      "postgresql",
+      "{root}/helm/postgresql",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage postgresql using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "database",
+    "pattern": ""
+  },
+  "upgrade-postgresql": {
+    "group": "28-postgresql",
+    "cmd": [
+      "h",
+      "upgrade",
+      "postgresql",
+      "{root}/helm/postgresql",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage postgresql using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "database",
+    "pattern": ""
+  },
+  "uninstall-postgresql": {
+    "group": "28-postgresql",
+    "cmd": [
+      "h",
+      "uninstall",
+      "postgresql"
+    ],
+    "risk": "delete",
+    "note": "Uninstall postgresql.",
+    "namespace": "database",
+    "pattern": ""
+  },
+  "install-istio-routing": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "h",
+      "install",
+      "istio-routing",
+      "{root}/helm/istio-routing",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage istio-routing using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "demo",
+    "pattern": ""
+  },
+  "upgrade-istio-routing": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "h",
+      "upgrade",
+      "istio-routing",
+      "{root}/helm/istio-routing",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage istio-routing using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "demo",
+    "pattern": ""
+  },
+  "uninstall-istio-routing": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "h",
+      "uninstall",
+      "istio-routing"
+    ],
+    "risk": "delete",
+    "note": "Uninstall istio routing.",
+    "namespace": "demo",
+    "pattern": ""
+  },
+  "install-istio-security": {
+    "group": "22-istio-security",
+    "cmd": [
+      "h",
+      "install",
+      "istio-security",
+      "{root}/helm/istio-security",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage istio-security using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "demo",
+    "pattern": ""
+  },
+  "upgrade-istio-security": {
+    "group": "22-istio-security",
+    "cmd": [
+      "h",
+      "upgrade",
+      "istio-security",
+      "{root}/helm/istio-security",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage istio-security using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "demo",
+    "pattern": ""
+  },
+  "uninstall-istio-security": {
+    "group": "22-istio-security",
+    "cmd": [
+      "h",
+      "uninstall",
+      "istio-security"
+    ],
+    "risk": "delete",
+    "note": "Uninstall istio security.",
+    "namespace": "demo",
+    "pattern": ""
+  },
+  "install-keda-scaling": {
+    "group": "32-keda",
+    "cmd": [
+      "h",
+      "install",
+      "keda-scaling",
+      "{root}/helm/keda-scaling",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage keda-scaling using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "scaling",
+    "pattern": ""
+  },
+  "upgrade-keda-scaling": {
+    "group": "32-keda",
+    "cmd": [
+      "h",
+      "upgrade",
+      "keda-scaling",
+      "{root}/helm/keda-scaling",
+      "--create-namespace",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Manage keda-scaling using Helm. Inspect existing releases and managed add-ons first.",
+    "namespace": "scaling",
+    "pattern": ""
+  },
+  "uninstall-keda-scaling": {
+    "group": "32-keda",
+    "cmd": [
+      "h",
+      "uninstall",
+      "keda-scaling"
+    ],
+    "risk": "delete",
+    "note": "Uninstall keda scaling.",
+    "namespace": "scaling",
+    "pattern": ""
+  },
+  "backup-deployment": {
+    "group": "39-backup",
+    "cmd": [
+      "@backup",
+      "deployment",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Export a portable manifest. Use --output-file new.json inside a private folder. Review embedded configuration.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "restore-deployment": {
+    "group": "40-restore",
+    "cmd": [
+      "@restore",
+      "deployment",
+      "{file}"
+    ],
+    "risk": "delete",
+    "note": "Restore deployment.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "backup-service": {
+    "group": "39-backup",
+    "cmd": [
+      "@backup",
+      "service",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Export a portable manifest. Use --output-file new.json inside a private folder. Review embedded configuration.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "restore-service": {
+    "group": "40-restore",
+    "cmd": [
+      "@restore",
+      "service",
+      "{file}"
+    ],
+    "risk": "delete",
+    "note": "Restore service.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "backup-configmap": {
+    "group": "39-backup",
+    "cmd": [
+      "@backup",
+      "configmap",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Export a portable manifest. Use --output-file new.json inside a private folder. Review embedded configuration.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "restore-configmap": {
+    "group": "40-restore",
+    "cmd": [
+      "@restore",
+      "configmap",
+      "{file}"
+    ],
+    "risk": "delete",
+    "note": "Restore configmap.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "backup-networkpolicy": {
+    "group": "39-backup",
+    "cmd": [
+      "@backup",
+      "networkpolicy",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Export a portable manifest. Use --output-file new.json inside a private folder. Review embedded configuration.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "restore-networkpolicy": {
+    "group": "40-restore",
+    "cmd": [
+      "@restore",
+      "networkpolicy",
+      "{file}"
+    ],
+    "risk": "delete",
+    "note": "Restore networkpolicy.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "backup-virtualservice": {
+    "group": "39-backup",
+    "cmd": [
+      "@backup",
+      "virtualservice",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Export a portable manifest. Use --output-file new.json inside a private folder. Review embedded configuration.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "restore-virtualservice": {
+    "group": "40-restore",
+    "cmd": [
+      "@restore",
+      "virtualservice",
+      "{file}"
+    ],
+    "risk": "delete",
+    "note": "Restore virtualservice.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "backup-destinationrule": {
+    "group": "39-backup",
+    "cmd": [
+      "@backup",
+      "destinationrule",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Export a portable manifest. Use --output-file new.json inside a private folder. Review embedded configuration.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "restore-destinationrule": {
+    "group": "40-restore",
+    "cmd": [
+      "@restore",
+      "destinationrule",
+      "{file}"
+    ],
+    "risk": "delete",
+    "note": "Restore destinationrule.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "backup-scaledobject": {
+    "group": "39-backup",
+    "cmd": [
+      "@backup",
+      "scaledobject",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Export a portable manifest. Use --output-file new.json inside a private folder. Review embedded configuration.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "restore-scaledobject": {
+    "group": "40-restore",
+    "cmd": [
+      "@restore",
+      "scaledobject",
+      "{file}"
+    ],
+    "risk": "delete",
+    "note": "Restore scaledobject.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "backup-role": {
+    "group": "39-backup",
+    "cmd": [
+      "@backup",
+      "role",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Export a portable manifest. Use --output-file new.json inside a private folder. Review embedded configuration.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "restore-role": {
+    "group": "40-restore",
+    "cmd": [
+      "@restore",
+      "role",
+      "{file}"
+    ],
+    "risk": "delete",
+    "note": "Restore role.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "backup-rolebinding": {
+    "group": "39-backup",
+    "cmd": [
+      "@backup",
+      "rolebinding",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Export a portable manifest. Use --output-file new.json inside a private folder. Review embedded configuration.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "restore-rolebinding": {
+    "group": "40-restore",
+    "cmd": [
+      "@restore",
+      "rolebinding",
+      "{file}"
+    ],
+    "risk": "delete",
+    "note": "Restore rolebinding.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-privileged-pods": {
+    "group": "41-security",
+    "cmd": [
+      "@audit",
+      "privileged-pods"
+    ],
+    "risk": "read",
+    "note": "Get privileged pods.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-root-containers": {
+    "group": "41-security",
+    "cmd": [
+      "@audit",
+      "root-containers"
+    ],
+    "risk": "read",
+    "note": "Get root containers.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-host-network-pods": {
+    "group": "41-security",
+    "cmd": [
+      "@audit",
+      "host-network-pods"
+    ],
+    "risk": "read",
+    "note": "Get host network pods.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-host-path-volumes": {
+    "group": "41-security",
+    "cmd": [
+      "@audit",
+      "host-path-volumes"
+    ],
+    "risk": "read",
+    "note": "Get host path volumes.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pods-without-limits": {
+    "group": "41-security",
+    "cmd": [
+      "@audit",
+      "pods-without-limits"
+    ],
+    "risk": "read",
+    "note": "Get pods without limits.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-pods-without-probes": {
+    "group": "41-security",
+    "cmd": [
+      "@audit",
+      "pods-without-probes"
+    ],
+    "risk": "read",
+    "note": "Get pods without probes.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-public-services": {
+    "group": "41-security",
+    "cmd": [
+      "@audit",
+      "public-services"
+    ],
+    "risk": "read",
+    "note": "Check public services.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-cluster": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "nodes",
+      "pods",
+      "deployments",
+      "events",
+      "services",
+      "pvc"
+    ],
+    "risk": "read",
+    "note": "Diagnose cluster.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-namespace": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "deployments",
+      "services",
+      "pods",
+      "events",
+      "pvc"
+    ],
+    "risk": "read",
+    "note": "Diagnose namespace.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-deployment": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "deployment/{deployment}",
+      "replicasets",
+      "pods",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Diagnose deployment.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-pod": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "pod/{pod}",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Diagnose pod.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-service": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "service/{service}",
+      "endpointslices",
+      "pods",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Diagnose service.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-dns": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "services",
+      "endpointslices",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Diagnose dns.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-network": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "networkpolicies",
+      "services",
+      "endpointslices",
+      "pods"
+    ],
+    "risk": "read",
+    "note": "Diagnose network.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-ingress": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "ingresses",
+      "services",
+      "endpointslices",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Diagnose ingress.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-storage": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "pvc",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Diagnose storage.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-istio": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "virtualservices",
+      "destinationrules",
+      "gateways.networking.istio.io",
+      "pods",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Diagnose istio.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-mtls": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "peerauthentications",
+      "destinationrules",
+      "authorizationpolicies",
+      "pods"
+    ],
+    "risk": "read",
+    "note": "Diagnose mtls.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-keycloak": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "deployment/keycloak",
+      "services",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Diagnose keycloak.",
+    "namespace": "identity",
+    "pattern": ""
+  },
+  "diagnose-keda": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "scaledobjects",
+      "hpa",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Diagnose keda.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-hpa": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "hpa",
+      "deployments",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Diagnose hpa.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-postgresql": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "sts/postgresql",
+      "pvc",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Diagnose postgresql.",
+    "namespace": "database",
+    "pattern": ""
+  },
+  "diagnose-prometheus": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "prometheus",
+      "servicemonitors",
+      "pods",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Diagnose prometheus.",
+    "namespace": "monitoring",
+    "pattern": ""
+  },
+  "diagnose-node": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "node/{node}",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Diagnose node.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "generate-cluster-health-report": {
+    "group": "44-reporting",
+    "cmd": [
+      "@report",
+      "nodes",
+      "namespaces",
+      "deployments",
+      "pods",
+      "services",
+      "pvc",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Generate cluster health report.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "generate-network-report": {
+    "group": "44-reporting",
+    "cmd": [
+      "@report",
+      "networkpolicies",
+      "services",
+      "endpointslices",
+      "ingresses"
+    ],
+    "risk": "read",
+    "note": "Generate network report.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "generate-storage-report": {
+    "group": "44-reporting",
+    "cmd": [
+      "@report",
+      "pv",
+      "pvc",
+      "storageclasses"
+    ],
+    "risk": "read",
+    "note": "Generate storage report.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "generate-full-platform-report": {
+    "group": "44-reporting",
+    "cmd": [
+      "@report",
+      "nodes",
+      "namespaces",
+      "deployments",
+      "pods",
+      "services",
+      "pvc",
+      "events",
+      "virtualservices",
+      "peerauthentications",
+      "scaledobjects",
+      "hpa"
+    ],
+    "risk": "read",
+    "note": "Generate full platform report.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "generate-security-report": {
+    "group": "44-reporting",
+    "cmd": [
+      "@report",
+      "roles",
+      "rolebindings",
+      "serviceaccounts",
+      "networkpolicies",
+      "authorizationpolicies"
+    ],
+    "risk": "read",
+    "note": "Generate security report.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "generate-error-report": {
+    "group": "44-reporting",
+    "cmd": [
+      "@report",
+      "events",
+      "pods"
+    ],
+    "risk": "read",
+    "note": "Generate error report.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "run-complete-demo": {
+    "group": "46-demos",
+    "cmd": [
+      "@demo"
+    ],
+    "risk": "change",
+    "note": "Install a fresh, dedicated Kind lab. Requires Docker, Kind, kubectl, Helm, OpenSSL, keytool and Python.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "verify-complete-demo": {
+    "group": "46-demos",
+    "cmd": [
+      "@report",
+      "nodes",
+      "pods",
+      "deployments",
+      "services",
+      "events",
+      "peerauthentications",
+      "scaledobjects"
+    ],
+    "risk": "read",
+    "note": "Verify complete demo.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "list-scripts": {
+    "group": "46-demos",
+    "cmd": [
+      "@index"
+    ],
+    "risk": "read",
+    "note": "List scripts.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "search-scripts": {
+    "group": "46-demos",
+    "cmd": [
+      "@index",
+      "{query}"
+    ],
+    "risk": "read",
+    "note": "Search scripts.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "list-keycloak-realms": {
+    "group": "25-keycloak-realms",
+    "cmd": [
+      "@kc",
+      "realms"
+    ],
+    "risk": "read",
+    "note": "Admin REST operation using KC_CONFIG and KC_URL. Requires a protected local credentials directory.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "list-keycloak-groups": {
+    "group": "25-keycloak-realms",
+    "cmd": [
+      "@kc",
+      "groups"
+    ],
+    "risk": "read",
+    "note": "Admin REST operation using KC_CONFIG and KC_URL. Requires a protected local credentials directory.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "list-keycloak-roles": {
+    "group": "25-keycloak-realms",
+    "cmd": [
+      "@kc",
+      "roles"
+    ],
+    "risk": "read",
+    "note": "Admin REST operation using KC_CONFIG and KC_URL. Requires a protected local credentials directory.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "list-keycloak-users": {
+    "group": "25-keycloak-realms",
+    "cmd": [
+      "@kc",
+      "users"
+    ],
+    "risk": "read",
+    "note": "Admin REST operation using KC_CONFIG and KC_URL. Requires a protected local credentials directory.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "list-keycloak-clients": {
+    "group": "25-keycloak-realms",
+    "cmd": [
+      "@kc",
+      "clients"
+    ],
+    "risk": "read",
+    "note": "Admin REST operation using KC_CONFIG and KC_URL. Requires a protected local credentials directory.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-keycloak-role": {
+    "group": "25-keycloak-realms",
+    "cmd": [
+      "@kc",
+      "role",
+      "{name}"
+    ],
+    "risk": "change",
+    "note": "Admin REST operation using KC_CONFIG and KC_URL. Requires a protected local credentials directory.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "create-keycloak-group": {
+    "group": "25-keycloak-realms",
+    "cmd": [
+      "@kc",
+      "group",
+      "{name}"
+    ],
+    "risk": "change",
+    "note": "Admin REST operation using KC_CONFIG and KC_URL. Requires a protected local credentials directory.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "enable-keycloak-user": {
+    "group": "25-keycloak-realms",
+    "cmd": [
+      "@kc",
+      "enable",
+      "{name}"
+    ],
+    "risk": "change",
+    "note": "Admin REST operation using KC_CONFIG and KC_URL. Requires a protected local credentials directory.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "disable-keycloak-user": {
+    "group": "25-keycloak-realms",
+    "cmd": [
+      "@kc",
+      "disable",
+      "{name}"
+    ],
+    "risk": "change",
+    "note": "Admin REST operation using KC_CONFIG and KC_URL. Requires a protected local credentials directory.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "logout-keycloak-user": {
+    "group": "25-keycloak-realms",
+    "cmd": [
+      "@kc",
+      "logout",
+      "{name}"
+    ],
+    "risk": "change",
+    "note": "Admin REST operation using KC_CONFIG and KC_URL. Requires a protected local credentials directory.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-oidc-discovery": {
+    "group": "31-sso",
+    "cmd": [
+      "curl",
+      "-fsS",
+      "{issuer}/.well-known/openid-configuration"
+    ],
+    "risk": "read",
+    "note": "Check oidc discovery.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-jwks": {
+    "group": "31-sso",
+    "cmd": [
+      "curl",
+      "-fsS",
+      "{issuer}/protocol/openid-connect/certs"
+    ],
+    "risk": "read",
+    "note": "Check jwks.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "test-public-home": {
+    "group": "31-sso",
+    "cmd": [
+      "curl",
+      "-sS",
+      "--cacert",
+      "{ca}",
+      "-o",
+      "{null}",
+      "-w",
+      "%{http_code}",
+      "https://home.demo.local:8443/"
+    ],
+    "risk": "read",
+    "note": "Test public home.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "test-protected-page": {
+    "group": "31-sso",
+    "cmd": [
+      "curl",
+      "-sS",
+      "--cacert",
+      "{ca}",
+      "-o",
+      "{null}",
+      "-w",
+      "%{http_code}",
+      "https://app.demo.local:8443/"
+    ],
+    "risk": "read",
+    "note": "Test protected page.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "test-api-authentication": {
+    "group": "31-sso",
+    "cmd": [
+      "curl",
+      "-sS",
+      "--cacert",
+      "{ca}",
+      "-o",
+      "{null}",
+      "-w",
+      "%{http_code}",
+      "https://api.demo.local:8443/api/products"
+    ],
+    "risk": "read",
+    "note": "Test api authentication.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "mirror-container-images": {
+    "group": "47-airgap",
+    "cmd": [
+      "docker",
+      "image",
+      "push",
+      "{registry}/{image}:{tag}"
+    ],
+    "risk": "change",
+    "note": "Mirror container images.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "mirror-helm-charts": {
+    "group": "47-airgap",
+    "cmd": [
+      "helm",
+      "push",
+      "{file}",
+      "oci://{registry}"
+    ],
+    "risk": "change",
+    "note": "Mirror helm charts.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "import-image-archives": {
+    "group": "47-airgap",
+    "cmd": [
+      "docker",
+      "load",
+      "-i",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Import image archives.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "export-image-archives": {
+    "group": "47-airgap",
+    "cmd": [
+      "docker",
+      "save",
+      "-o",
+      "{file}",
+      "{image}:{tag}"
+    ],
+    "risk": "change",
+    "note": "Export image archives.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "run-unit-tests": {
+    "group": "42-testing",
+    "cmd": [
+      "@python",
+      "tests/test_cli.py"
+    ],
+    "risk": "read",
+    "note": "Run unit tests.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "validate-script-parity": {
+    "group": "42-testing",
+    "cmd": [
+      "@python",
+      "tests/parity.py"
+    ],
+    "risk": "read",
+    "note": "Validate script parity.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "generate-script-index": {
+    "group": "42-testing",
+    "cmd": [
+      "@python",
+      "tools/generate.py"
+    ],
+    "risk": "change",
+    "note": "Generate script index.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cluster-health": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "nodes",
+      "pods",
+      "deployments",
+      "events",
+      "services",
+      "pvc"
+    ],
+    "risk": "read",
+    "note": "Diagnose cluster.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "generate-cluster-report": {
+    "group": "44-reporting",
+    "cmd": [
+      "@report",
+      "nodes",
+      "namespaces",
+      "deployments",
+      "pods",
+      "services",
+      "pvc",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Generate cluster health report.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-cluster-errors": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "get",
+      "events",
+      "-A",
+      "--field-selector",
+      "type=Warning"
+    ],
+    "risk": "read",
+    "note": "Get cluster warnings.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-cluster-connectivity": {
+    "group": "02-cluster",
+    "cmd": [
+      "k",
+      "get",
+      "--raw=/livez"
+    ],
+    "risk": "read",
+    "note": "Check api server.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "check-sidecar-injection": {
+    "group": "04-namespaces",
+    "cmd": [
+      "k",
+      "get",
+      "namespace",
+      "{namespace}",
+      "--show-labels"
+    ],
+    "risk": "read",
+    "note": "Check istio injection.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-termination-reasons": {
+    "group": "07-pods",
+    "cmd": [
+      "k",
+      "get",
+      "pod",
+      "{pod}",
+      "-o",
+      "jsonpath={.status.containerStatuses[*].lastState}"
+    ],
+    "risk": "read",
+    "note": "Get pod termination reasons.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-java-application-errors": {
+    "group": "08-logs",
+    "cmd": [
+      "k",
+      "logs",
+      "{pod}"
+    ],
+    "risk": "read",
+    "note": "Get application errors.",
+    "namespace": "",
+    "pattern": "error|exception|fatal|failed"
+  },
+  "create-queue-credentials": {
+    "group": "32-keda",
+    "cmd": [
+      "@queue"
+    ],
+    "risk": "change",
+    "note": "Create a random RabbitMQ password and KEDA connection Secret without displaying either.",
+    "namespace": "scaling",
+    "pattern": ""
+  },
+  "install-queue-lab": {
+    "group": "32-keda",
+    "cmd": [
+      "h",
+      "install",
+      "queue-lab",
+      "{root}/helm/queue-lab",
+      "--wait",
+      "--wait-for-jobs",
+      "--timeout",
+      "{timeout}s"
+    ],
+    "risk": "change",
+    "note": "Start the disposable RabbitMQ broker and publish sixty test messages.",
+    "namespace": "scaling",
+    "pattern": ""
+  },
+  "uninstall-queue-lab": {
+    "group": "32-keda",
+    "cmd": [
+      "h",
+      "uninstall",
+      "queue-lab"
+    ],
+    "risk": "delete",
+    "note": "Remove the broker and discard pending test messages.",
+    "namespace": "scaling",
+    "pattern": ""
+  },
+  "test-mtls-success": {
+    "group": "23-mtls",
+    "cmd": [
+      "@mesh"
+    ],
+    "risk": "read",
+    "note": "Compare injected and non-injected curl pod requests to java-home. Check proxy telemetry separately.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "test-mtls-rejection": {
+    "group": "23-mtls",
+    "cmd": [
+      "@mesh"
+    ],
+    "risk": "read",
+    "note": "Compare injected and non-injected curl pod requests to java-home. Check proxy telemetry separately.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "verify-mtls": {
+    "group": "23-mtls",
+    "cmd": [
+      "@mesh"
+    ],
+    "risk": "read",
+    "note": "Compare injected and non-injected curl pod requests to java-home. Check proxy telemetry separately.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "add-istio-repository": {
+    "group": "20-istio",
+    "cmd": [
+      "helm",
+      "repo",
+      "add",
+      "istio",
+      "https://istio-release.storage.googleapis.com/charts"
+    ],
+    "risk": "change",
+    "note": "Add istio repository.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-istio-chart-versions": {
+    "group": "20-istio",
+    "cmd": [
+      "helm",
+      "search",
+      "repo",
+      "istio/istiod",
+      "--versions"
+    ],
+    "risk": "read",
+    "note": "Get istio chart versions.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "add-keda-repository": {
+    "group": "32-keda",
+    "cmd": [
+      "helm",
+      "repo",
+      "add",
+      "kedacore",
+      "https://kedacore.github.io/charts"
+    ],
+    "risk": "change",
+    "note": "Add keda repository.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-istio-gateway": {
+    "group": "21-istio-routing",
+    "cmd": [
+      "k",
+      "get",
+      "gateway.networking.istio.io",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Get istio gateway.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "backup-postgresql": {
+    "group": "39-backup",
+    "cmd": [
+      "@db",
+      "{context}",
+      "{file}"
+    ],
+    "risk": "change",
+    "note": "Write an unencrypted custom-format dump and hash. Use a private encrypted disk.",
+    "namespace": "database",
+    "pattern": ""
+  },
+  "restore-postgresql": {
+    "group": "40-restore",
+    "cmd": [
+      "@db",
+      "{context}",
+      "{file}"
+    ],
+    "risk": "delete",
+    "note": "Import into an empty lab database after hash verification. Stop Keycloak first.",
+    "namespace": "database",
+    "pattern": ""
+  },
+  "diagnose-crashloop": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "pod/{pod}",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Collect related resource states for crashloop. Use describe-pod and previous logs to confirm the cause.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-pending-pod": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "pod/{pod}",
+      "pvc",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Collect related resource states for pending-pod. Use describe-pod and previous logs to confirm the cause.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-image-pull": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "pod/{pod}",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Collect related resource states for image-pull. Use describe-pod and previous logs to confirm the cause.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-oom": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "pod/{pod}",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Collect related resource states for oom. Use describe-pod and previous logs to confirm the cause.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-probe-failure": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "pod/{pod}",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Collect related resource states for probe-failure. Use describe-pod and previous logs to confirm the cause.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-sidecar": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "pod/{pod}",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Collect related resource states for sidecar. Use describe-pod and previous logs to confirm the cause.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-istio-gateway": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "gateways.networking.istio.io",
+      "virtualservices",
+      "destinationrules",
+      "services",
+      "endpointslices"
+    ],
+    "risk": "read",
+    "note": "Collect related resource states for istio-gateway. Use describe-pod and previous logs to confirm the cause.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-loadbalancer": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "services",
+      "endpointslices",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Collect related resource states for loadbalancer. Use describe-pod and previous logs to confirm the cause.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-java-startup": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "deployments",
+      "pods",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Collect related resource states for java-startup. Use describe-pod and previous logs to confirm the cause.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "diagnose-certificate": {
+    "group": "43-troubleshooting",
+    "cmd": [
+      "@report",
+      "certificates",
+      "certificaterequests",
+      "issuers",
+      "events"
+    ],
+    "risk": "read",
+    "note": "Collect related resource states for certificate. Use describe-pod and previous logs to confirm the cause.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "build-all-java-applications": {
+    "group": "29-java-build",
+    "cmd": [
+      "@build"
+    ],
+    "risk": "change",
+    "note": "Package all seven applications with Maven and JDK 25.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "install-java-monitor": {
+    "group": "34-prometheus",
+    "cmd": [
+      "k",
+      "apply",
+      "-f",
+      "{root}/manifests/java-monitor.yaml"
+    ],
+    "risk": "change",
+    "note": "Install java monitor.",
+    "namespace": "monitoring",
+    "pattern": ""
+  },
+  "list-required-images": {
+    "group": "47-airgap",
+    "cmd": [
+      "@images"
+    ],
+    "risk": "read",
+    "note": "List images referenced in local app builds and local charts. Resolve upstream charts separately.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "list-required-charts": {
+    "group": "47-airgap",
+    "cmd": [
+      "@charts"
+    ],
+    "risk": "read",
+    "note": "List Helm repositories and version arguments used by the installer.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "run-sso-tests": {
+    "group": "42-testing",
+    "cmd": [
+      "@python",
+      "tests/browser.py"
+    ],
+    "risk": "change",
+    "note": "Run the Playwright sign-in smoke test with the demo admin.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "run-java-tests": {
+    "group": "42-testing",
+    "cmd": [
+      "@build"
+    ],
+    "risk": "change",
+    "note": "Run Maven verification in every Java project.",
+    "namespace": "",
+    "pattern": ""
+  },
+  "get-script-help": {
+    "group": "46-demos",
+    "cmd": [
+      "@help",
+      "{name}"
+    ],
+    "risk": "read",
+    "note": "Get script help.",
+    "namespace": "",
+    "pattern": ""
+  }
+}

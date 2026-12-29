@@ -1,0 +1,3 @@
+image: postgres:17.6-alpine
+size: 2Gi
+storageClass: ''

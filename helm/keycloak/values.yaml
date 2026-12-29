@@ -1,0 +1,5 @@
+hostname: https://keycloak.demo.local:8443
+image: quay.io/keycloak/keycloak:26.4.7
+jdbc: jdbc:postgresql://postgresql.database.svc:5432/keycloak
+replicas: 1
+user: keycloak

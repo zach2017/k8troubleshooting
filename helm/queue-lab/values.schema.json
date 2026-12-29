@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "broker": {
+      "type": "string"
+    },
+    "worker": {
+      "type": "string"
+    }
+  }
+}

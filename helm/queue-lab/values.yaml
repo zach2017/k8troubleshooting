@@ -1,0 +1,2 @@
+broker: rabbitmq:4.1.4-management-alpine
+worker: python:3.13.7-alpine

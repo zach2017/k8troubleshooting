@@ -1,0 +1,126 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: broker}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: broker}
+  template:
+    metadata:
+      labels: {app: broker}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: broker
+        image: {{ .Values.broker }}
+        env:
+        - {name: RABBITMQ_DEFAULT_USER, value: market}
+        - name: RABBITMQ_DEFAULT_PASS
+          valueFrom:
+            secretKeyRef: {name: queue-login, key: password}
+        readinessProbe:
+          tcpSocket: {port: 15672}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: broker}
+spec:
+  selector: {app: broker}
+  ports:
+  - {name: http, port: 15672}
+  - {name: tcp, port: 5672}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: order-worker}
+spec:
+  replicas: 0
+  selector:
+    matchLabels: {app: order-worker}
+  template:
+    metadata:
+      labels: {app: order-worker}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: worker
+        image: {{ .Values.worker }}
+        command: [python, -u, -c]
+        args:
+        - |
+          import time
+          from queue_api import send
+          while True:
+              batch=send('queues/%2F/orders/get',dict(count=1,ackmode='ack_requeue_false',encoding='auto',truncate=32))
+              print('Consumed',len(batch))
+              time.sleep(3)
+        workingDir: /code
+        volumeMounts: [{name: code, mountPath: /code}]
+        envFrom: [{secretRef: {name: queue-login}}]
+      volumes:
+      - name: code
+        configMap: {name: queue-api}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: queue-api}
+data:
+  queue_api.py: |
+    import json,os,base64,urllib.request as http
+    def send(path,payload,method='POST'):
+        token=base64.b64encode(('market:'+os.environ['password']).encode()).decode()
+        req=http.Request('http://broker:15672/api/'+path,json.dumps(payload).encode(),{'Authorization':'Basic '+token,'Content-Type':'application/json'},method=method)
+        with http.urlopen(req,timeout=5) as r:return json.loads(r.read() or b'null')
+---
+apiVersion: batch/v1
+kind: Job
+metadata: {name: send-orders}
+spec:
+  backoffLimit: 6
+  template:
+    spec:
+      restartPolicy: OnFailure
+      automountServiceAccountToken: false
+      containers:
+      - name: producer
+        image: {{ .Values.worker }}
+        workingDir: /code
+        command: [python, -u, -c]
+        args:
+        - |
+          from queue_api import send
+          import time
+          send('queues/%2F/orders',dict(durable=True,auto_delete=False,arguments={}), 'PUT')
+          for i in range(60):
+              assert send('exchanges/%2F/amq.default/publish',dict(properties={},routing_key='orders',payload=str(i),payload_encoding='string'))['routed']
+              time.sleep(.2)
+        volumeMounts: [{name: code, mountPath: /code}]
+        envFrom: [{secretRef: {name: queue-login}}]
+      volumes:
+      - name: code
+        configMap: {name: queue-api}
+---
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata: {name: orders}
+spec:
+  secretTargetRef:
+  - {parameter: host, name: queue-login, key: host}
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: {name: orders}
+spec:
+  scaleTargetRef: {name: order-worker}
+  minReplicaCount: 0
+  maxReplicaCount: 5
+  pollingInterval: 15
+  cooldownPeriod: 60
+  triggers:
+  - type: rabbitmq
+    metadata:
+      protocol: amqp
+      queueName: orders
+      mode: QueueLength
+      value: "12"
+    authenticationRef: {name: orders}

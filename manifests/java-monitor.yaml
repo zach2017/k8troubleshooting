@@ -1,0 +1,13 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: java-api
+  labels: {release: prometheus}
+spec:
+  namespaceSelector: {matchNames: [demo]}
+  selector:
+    matchLabels: {app: java-api-server}
+  endpoints:
+  - port: http-management
+    path: /actuator/prometheus
+    interval: 30s

@@ -1,0 +1,11 @@
+*.p12
+*.key
+*.password
+lab-tls/
+*.env
+target/
+__pycache__/
+*.pyc
+output/
+backups/
+reports/

@@ -1,0 +1,3 @@
+gatewayPrincipal: cluster.local/ns/istio-ingress/sa/istio-ingress
+issuer: https://keycloak.demo.local:8443/realms/demorealm
+jwks: {}

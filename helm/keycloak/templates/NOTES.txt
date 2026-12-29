@@ -1,0 +1,1 @@
+Check the release with helm status {{ .Release.Name }} -n {{ .Release.Namespace }}

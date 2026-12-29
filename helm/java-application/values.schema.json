@@ -1,0 +1,44 @@
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "image": {
+      "type": "string"
+    },
+    "replicas": {
+      "type": "integer"
+    },
+    "issuer": {
+      "type": "string"
+    },
+    "keycloakIP": {
+      "type": "string"
+    },
+    "resources": {
+      "type": "object"
+    },
+    "annotations": {
+      "type": "object"
+    },
+    "nodeSelector": {
+      "type": "object"
+    },
+    "tolerations": {
+      "type": "array"
+    },
+    "imagePullSecrets": {
+      "type": "array"
+    },
+    "env": {
+      "type": "array"
+    },
+    "affinity": {
+      "type": "object"
+    },
+    "imagePullPolicy": {
+      "type": "string"
+    }
+  }
+}

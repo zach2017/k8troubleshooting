@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: Service
+metadata: {name: keycloak}
+spec:
+  selector: {app: keycloak}
+  ports: [{port: 8443, name: https}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: keycloak}
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels: {app: keycloak}
+  template:
+    metadata:
+      labels: {app: keycloak}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: keycloak
+        image: {{ .Values.image }}
+        args: [start, "--http-enabled=false", "--https-certificate-file=/tls/tls.crt", "--https-certificate-key-file=/tls/tls.key"]
+        env:
+        - {name: KC_HOSTNAME, value: {{ .Values.hostname | quote }}}
+        - {name: KC_DB, value: postgres}
+        - {name: KC_DB_URL, value: {{ .Values.jdbc | quote }}}
+        - {name: KC_DB_USERNAME, value: {{ .Values.user | quote }}}
+        - {name: KC_BOOTSTRAP_ADMIN_USERNAME, value: bootstrap}
+        - {name: KC_METRICS_ENABLED, value: "true"}
+        - {name: KC_HEALTH_ENABLED, value: "true"}
+        - {name: KC_HTTP_MANAGEMENT_SCHEME, value: http}
+        - name: KC_BOOTSTRAP_ADMIN_PASSWORD
+          valueFrom:
+            secretKeyRef: {name: kc-admin, key: password}
+        - name: KC_DB_PASSWORD
+          valueFrom:
+            secretKeyRef: {name: db-login, key: password}
+        resources:
+          requests: {cpu: 200m, memory: 512Mi}
+          limits: {memory: 1400Mi}
+        readinessProbe:
+          httpGet: {path: /health/ready, port: 9000}
+          periodSeconds: 5
+        volumeMounts:
+        - {name: tls, mountPath: /tls, readOnly: true}
+      volumes:
+      - name: tls
+        secret: {secretName: keycloak-tls}

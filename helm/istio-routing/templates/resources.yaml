@@ -1,0 +1,47 @@
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata: {name: market}
+spec:
+  selector: {istio: ingress}
+  servers:
+  - port: {number: 443, name: https, protocol: HTTPS}
+    hosts: ["home.{{ .Values.domain }}","app.{{ .Values.domain }}","api.{{ .Values.domain }}","admin.{{ .Values.domain }}"]
+    tls: {mode: SIMPLE, credentialName: market-tls}
+  - port: {number: 443, name: tls-keycloak, protocol: TLS}
+    hosts: ["keycloak.{{ .Values.domain }}"]
+    tls: {mode: PASSTHROUGH}
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata: {name: kc}
+spec:
+  hosts: ["keycloak.{{ .Values.domain }}"]
+  gateways: [market]
+  tls:
+  - match:
+    - port: 443
+      sniHosts: ["keycloak.{{ .Values.domain }}"]
+    route:
+    - destination:
+        host: keycloak.identity.svc.cluster.local
+        port: {number: 8443}
+{{ range $host,$app := dict "home" "java-home" "app" "java-web-client" "api" "java-api-server" "admin" "java-admin" }}
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata: {name: {{ $app }}}
+spec:
+  hosts: ["{{ $host }}.{{ $.Values.domain }}"]
+  gateways: [market]
+  http:
+  - headers:
+      request:
+        set:
+          x-forwarded-proto: https
+          x-forwarded-host: "{{ $host }}.{{ $.Values.domain }}"
+          x-forwarded-port: "8443"
+    route:
+    - destination:
+        host: {{ $app }}
+        port: {number: 8080}
+{{ end }}
